@@ -127,11 +127,11 @@
               <ol class="cs-cols cs-route-cols" aria-label="Caminho da dívida até a cobrança" data-reveal>
                 <li>
                   <div class="cs-item-head"><h3 class="ds-label">Dívida no órgão de origem</h3></div>
-                  <p class="ds-body">Um órgão do estado (como secretarias, autarquias), gera multas que não foram pagas e a dívida precisa ser enviada à procuradoria para ser cobrada.</p>
+                  <p class="ds-body">Um órgão do estado (como secretarias, autarquias) gera multas que não foram pagas, e a dívida precisa ser enviada à procuradoria para ser cobrada.</p>
                 </li>
                 <li class="is-me">
                   <div class="cs-item-head"><h3 class="ds-label">Solicitação da dívida</h3><span class="ds-tag">Estamos aqui!</span></div>
-                  <p class="ds-body">O servidor do órgão informa os dados da dívida, os devedores e os débitos e envia a solicitação. Depois, acompanha o status e corrige ou responde quando a procuradoria aponta um problema.</p>
+                  <p class="ds-body">O servidor do órgão informa os dados da dívida, os devedores e os débitos, e envia a solicitação. Depois, acompanha o status e corrige ou responde quando a procuradoria aponta um problema.</p>
                 </li>
                 <li>
                   <div class="cs-item-head"><h3 class="ds-label">Gerenciamento da dívida</h3><i data-lucide="arrow-up-right" class="cs-item-go" aria-hidden="true"></i></div>
@@ -215,7 +215,7 @@
         <section class="cs-section container" id="cs-problema" aria-labelledby="cs-problema-t">
           <header class="cs-head" data-reveal>
             <h2 class="ds-section" id="cs-problema-t">Problema</h2>
-            <p class="ds-body">Percorri o fluxo de envio no sistema antigo como se fosse um servidor e fui anotando cada ponto onde ele poderia ter dificuldade e levantei possíveis soluções. O que acontecia depois do envio foi relatado pelos stakeholders.</p>
+            <p class="ds-body">Percorri o fluxo de envio no sistema antigo como se fosse um servidor, anotando cada ponto em que ele poderia ter dificuldade e levantando possíveis soluções. O que acontecia depois do envio foi relatado pelos stakeholders.</p>
           </header>
           <div data-reveal>
             <figure class="cs-diagram cs-diagram--board" data-viewer="diagram" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar o quadro de problemas e soluções">
@@ -231,14 +231,14 @@
           <div class="container">
             <header class="cs-head" data-reveal>
               <h2 class="ds-section" id="cs-redesenho-t">Redesenho do fluxo</h2>
-              <p class="ds-body">Quando apresentei as soluções aos stakeholders, surgiram outras questões que vieram de pedidos deles, do prazo, e do que era viável tecnicamente. Essas decisões foram negociadas e iteraram o fluxo final.</p>
+              <p class="ds-body">Quando apresentei as soluções aos stakeholders, surgiram outras questões que vieram de pedidos deles, do prazo e do que era viável tecnicamente. Essas decisões foram negociadas e moldaram o fluxo final.</p>
             </header>
 
             <ol class="cs-decisions" data-reveal>
               <li><h3 class="ds-label">01.&nbsp; Mesma base visual do sistema de gestão</h3><p class="ds-body">Os dois sistemas precisavam sair rápido. Então <strong>reaproveitei fluxo, componentes e comportamentos</strong> que eu já tinha desenhado para o Sistema de Gestão.</p></li>
-              <li><h3 class="ds-label">02.&nbsp; Uma inscrição por solicitação</h3><p class="ds-body">Isso significa anexar o mesmo documento e repetir o número do processo em cada inscrição. Escolhemos assim porque misturar várias inscrições no mesmo cadastro <strong>gerava conflito</strong>. Em compensação o preenchimento do formulário ficou <strong>mais linear e intuitivo</strong>.</p></li>
+              <li><h3 class="ds-label">02.&nbsp; Uma inscrição por solicitação</h3><p class="ds-body">Isso significa anexar o mesmo documento e repetir o número do processo em cada inscrição. Escolhemos assim porque misturar várias inscrições no mesmo cadastro <strong>gerava conflito</strong>. Em compensação, o preenchimento do formulário ficou <strong>mais linear e intuitivo</strong>.</p></li>
               <li><h3 class="ds-label">03.&nbsp; Campos definidos pela origem</h3><p class="ds-body">No Sistema de Gestão, que também desenhei, quem tem permissão, ao cadastrar a origem da dívida, <strong>seleciona quais campos aparecem</strong> no cadastro da solicitação para cada órgão.</p></li>
-              <li><h3 class="ds-label">04.&nbsp; Histórico de edições da solicitação</h3><p class="ds-body">O servidor agora poderia solicitar edições, então elas deveriam ser registradas. <strong>Junto com o time de desenvolvimento</strong>, pelo prazo e viabilidade técnica, decidimos que cada edição viraria uma nova solicitação, agrupada na original por uma seta de expandir.</p></li>
+              <li><h3 class="ds-label">04.&nbsp; Histórico de edições da solicitação</h3><p class="ds-body">O servidor agora poderia solicitar edições, então elas deveriam ser registradas. <strong>Junto com o time de desenvolvimento</strong>, pelo prazo e pela viabilidade técnica, decidimos que cada edição viraria uma nova solicitação, agrupada na original por uma seta de expandir.</p></li>
               <li><h3 class="ds-label">05.&nbsp; Timeline do status da solicitação</h3><p class="ds-body">Foi sugerido um botão de histórico ao lado do status, numa tabela que já tinha muitas colunas e informações. Sugeri que a própria pill ficasse clicável e levasse ao histórico, <strong>sem ocupar mais espaço</strong>.</p></li>
             </ol>
 
@@ -268,7 +268,7 @@
                   <li>Os campos bloqueados vinham preenchidos com dados que o sistema já tinha. Como não eram editáveis, não precisavam aparecer.</li>
                   <li>O tipo de procedimento era sempre "solicitação de inscrição", que é justamente a ação que o usuário está fazendo.</li>
                   <li>Campos como placa e chassi apareciam para todo órgão. O servidor precisava saber de antemão quais se aplicavam à dívida dele.</li>
-                  <li>Os anexos ficavam numa aba separada, o servidor precisava ler um texto para saber o que anexar.</li>
+                  <li>Os anexos ficavam numa aba separada, e o servidor precisava ler um texto para saber o que anexar.</li>
                 </ul>
               </div>
             </article>
@@ -278,7 +278,7 @@
               <div class="container cs-step-body">
                 <figure class="cs-shot cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a nova etapa de dados da dívida"><img src="assets/cases/v2/01-depois.webp" width="1738" height="978" loading="lazy" decoding="async" alt="Novo cadastro, etapa 1 de 3: dados da dívida com os campos do órgão, declaração e anexos na mesma etapa."><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure>
                 <ul class="cs-list cs-step-text">
-                  <li>Os campos com informações que o sistema já tinha saíram da tela, o servidor preenche só o que precisa.</li>
+                  <li>Os campos com informações que o sistema já tinha saíram da tela: o servidor preenche só o que precisa.</li>
                   <li>Aparecem só os campos definidos para o órgão, configurados no Sistema de Gestão.</li>
                   <li>Os anexos viraram uma seção desta etapa, e o tipo de documento é escolhido numa lista.</li>
                   <li>Os outros números viraram dois campos opcionais, tipo de número e número, para quando ainda forem necessários.</li>
@@ -292,7 +292,7 @@
                 <figure class="cs-shot cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a tela antiga de dados da dívida"><img src="assets/cases/v2/02-antes.webp" width="1740" height="978" loading="lazy" decoding="async" alt="Sistema antigo: aba Dados da Dívida com 14 campos, devedor, corresponsável e a lista de débitos e de inscrições na mesma tela."><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure>
                 <ul class="cs-list cs-step-text">
                   <li>14 campos apareciam de uma vez, vários travados sem dizer por quê.</li>
-                  <li>Só permitia adicionar um contato e endereço por devedor, o que tornava a cobrança mais difícil.</li>
+                  <li>Só permitia adicionar um contato e um endereço por devedor, o que tornava a cobrança mais difícil.</li>
                   <li>O servidor cadastrava os devedores numa aba e só na seguinte os ligava à inscrição. Era preciso saber de antemão que cada devedor podia pertencer a uma inscrição diferente.</li>
                   <li>Os débitos dividiam a tela com os dados da dívida e o vínculo com o devedor.</li>
                   <li>A lista de débitos não mostrava a soma, então o servidor não conferia o valor final.</li>
@@ -374,7 +374,7 @@
             </header>
             <ol class="cs-cols cs-next" data-reveal>
               <li><h3 class="ds-label">01.&nbsp; Devedor em drawer, com contato e endereço inline</h3><p class="ds-body">O drawer manteria a lista de devedores à vista e evitaria abrir um formulário por cima do outro para cadastrar contatos e endereços.</p></li>
-              <li><h3 class="ds-label">02.&nbsp; Etapa de revisão antes de enviar</h3><p class="ds-body">Uma tela de leitura final reunindo todos os dados preenchidos e atalhos para editar, o servidor poderia conferir a solicitação inteira antes de enviar.</p></li>
+              <li><h3 class="ds-label">02.&nbsp; Etapa de revisão antes de enviar</h3><p class="ds-body">Uma tela de leitura final, com todos os dados preenchidos e atalhos para editar, em que o servidor poderia conferir a solicitação inteira antes de enviar.</p></li>
               <li><h3 class="ds-label">03.&nbsp; Ação necessária já mostrando o motivo</h3><p class="ds-body">Com o motivo na própria mensagem, o servidor decide na hora se precisa editar ou só responder, sem abrir a solicitação.</p></li>
             </ol>
           </div>

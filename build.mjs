@@ -48,6 +48,14 @@ for (const lang of IDIOMAS) {
   });
 
   let html = read(`${lang.dir}/index.html`);
+  // o rodapé da home (contato) também entra no fim de cada página de case
+  const rodape = (html.match(/  <footer class="site-footer">[\s\S]*?<\/footer>/) || [""])[0];
+  if (rodape) {
+    paginas.forEach((pg, i) => {
+      const fim = pg.lastIndexOf("</article>");
+      if (fim >= 0) paginas[i] = pg.slice(0, fim) + rodape.replace(/\n/g, "\n  ") + "\n    " + pg.slice(fim);
+    });
+  }
   html = html.replace("          <!-- @cards -->", cards.join("\n"));
   html = html.replace("  <!-- @paginas -->", paginas.join("\n\n"));
   html = html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- ARQUIVO GERADO por build.mjs. Edite os arquivos em src/ -->");

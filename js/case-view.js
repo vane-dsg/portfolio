@@ -115,7 +115,7 @@
     var back = view.querySelector("[data-case-close]");
     if (back) back.focus({ preventScroll: true });
 
-    if (reduceMotion || opts.instant) return;
+    if (reduceMotion || opts.instant) { view.classList.add("is-settled"); return; }
     busy = true;
     var anims = [];
 
@@ -161,7 +161,8 @@
     var bar = view.querySelector(".case-bar");
     if (bar) anims.push(bar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: DURATION * .5, fill: "backwards" }));
 
-    anims[0].finished.then(function () { busy = false; }, function () { busy = false; });
+    // depois de aberto, o fundo passa a ser da própria página do case (não cobre a barra de rolagem)
+    anims[0].finished.then(function () { busy = false; view.classList.add("is-settled"); }, function () { busy = false; view.classList.add("is-settled"); });
   }
 
   /* ---------------- fechar ---------------- */
@@ -169,6 +170,7 @@
     if (!current || busy) return;
     var card = current.card, view = current.view;
     current = null;
+    view.classList.remove("is-settled");
 
     function done() {
       view.hidden = true;

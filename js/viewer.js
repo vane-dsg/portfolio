@@ -5,6 +5,8 @@
      para mover, como a mãozinha do Figma. Botão X e Esc fecham.
    - [data-viewer="photo"]: a foto sai do lugar e fica por cima da
      página, com o fundo escurecido e borrado. Clique fora, X ou Esc fecham.
+   - Setas (botões, ← → do teclado ou deslizar o dedo) passam pelas
+     imagens da mesma seção, com o contador "2 / 5" embaixo.
    As duas transições usam a mesma curva e duração da troca card → case.
    ========================================================= */
 (function () {
@@ -26,7 +28,11 @@
     '<div class="vw-backdrop"></div>' +
     '<div class="vw-stage"><img class="vw-img" alt="" draggable="false"></div>' +
     '<button class="vw-close vw-chrome" type="button" aria-label="' + (EN ? "Close" : "Fechar") + '"><i data-lucide="x" aria-hidden="true"></i></button>' +
-    '<p class="vw-hint vw-chrome" aria-hidden="true"></p>';
+    '<p class="vw-hint vw-chrome" aria-hidden="true"></p>' +
+    // setas para passar as imagens da mesma seção do case
+    '<button class="vw-nav vw-prev vw-chrome" type="button" aria-label="' + (EN ? "Previous image" : "Imagem anterior") + '"><i data-lucide="chevron-left" aria-hidden="true"></i></button>' +
+    '<button class="vw-nav vw-next vw-chrome" type="button" aria-label="' + (EN ? "Next image" : "Próxima imagem") + '"><i data-lucide="chevron-right" aria-hidden="true"></i></button>' +
+    '<p class="vw-count vw-chrome" aria-live="polite"></p>';
   document.body.appendChild(vw);
   if (window.lucide) window.lucide.createIcons();
 
@@ -35,6 +41,25 @@
   var img = vw.querySelector(".vw-img");
   var closeBtn = vw.querySelector(".vw-close");
   var hint = vw.querySelector(".vw-hint");
+  var prevBtn = vw.querySelector(".vw-prev");
+  var nextBtn = vw.querySelector(".vw-next");
+  var countEl = vw.querySelector(".vw-count");
+
+  // imagens da mesma seção (as que também abrem no visualizador), na ordem da página
+  function groupOf(trigger) {
+    var scope = trigger.closest("section");
+    if (!scope) return [trigger];   // imagem fora de uma seção (ex.: capa do case): sozinha
+    return [].slice.call(scope.querySelectorAll("[data-viewer]")).filter(function (t) {
+      return t.querySelector("img") && t.offsetParent !== null;
+    });
+  }
+  function syncNav() {
+    var n = st.group.length, i = st.index;
+    vw.classList.toggle("has-nav", n > 1);
+    prevBtn.disabled = i <= 0;
+    nextBtn.disabled = i >= n - 1;
+    countEl.textContent = n > 1 ? (i + 1) + " / " + n : "";
+  }
 
   var st = null;          // estado do que está aberto
   var busy = false;       // durante as animações de abrir/fechar
@@ -75,6 +100,7 @@
     var small = W < 700;
     var padX = st.mode === "photo" ? (small ? 16 : 64) : (small ? 12 : 48);
     var padY = st.mode === "photo" ? (small ? 72 : 72) : (small ? 72 : 80);
+    if (!small && st.group && st.group.length > 1) padX = Math.max(padX, 76);   // espaço para as setas
     var k = Math.min((W - padX * 2) / st.nw, (H - padY * 2) / st.nh);
     if (st.mode === "photo") k = Math.min(k, 1);   // foto não passa do tamanho real
     st.bw = st.nw * k; st.bh = st.nh * k;
@@ -93,6 +119,8 @@
       trigger: trigger, src: src, mode: trigger.dataset.viewer === "diagram" ? "diagram" : "photo",
       nw: src.naturalWidth || +src.getAttribute("width"), nh: src.naturalHeight || +src.getAttribute("height")
     };
+    st.group = groupOf(trigger);
+    st.index = Math.max(0, st.group.indexOf(trigger));
     img.src = src.currentSrc || src.src;
     img.alt = src.alt || "";
     vw.setAttribute("aria-label", trigger.getAttribute("aria-label") || (EN ? "Enlarged image" : "Imagem ampliada"));
@@ -100,6 +128,7 @@
     vw.className = "vw is-" + st.mode;
     vw.hidden = false;
     root.classList.add("vw-open");
+    syncNav();
     fit();
 
     var r = frameRect(src);
@@ -128,6 +157,36 @@
     vw.classList.add("is-ready");
     closeBtn.focus({ preventScroll: true });
   }
+
+  /* ---------- passar para a imagem anterior/seguinte da seção ---------- */
+  function go(dir) {
+    if (!st || busy) return;
+    var i = st.index + dir;
+    if (i < 0 || i >= st.group.length) return;
+    var t = st.group[i], src = t.querySelector("img");
+    if (!src) return;
+    st.trigger.style.visibility = "";
+    // a página anda por trás até a imagem nova: ao fechar, ela volta para o lugar certo
+    t.scrollIntoView({ block: "center", behavior: "auto" });
+    t.style.visibility = "hidden";
+    st.trigger = t; st.src = src; st.index = i;
+    st.mode = t.dataset.viewer === "diagram" ? "diagram" : "photo";
+    st.nw = src.naturalWidth || +src.getAttribute("width");
+    st.nh = src.naturalHeight || +src.getAttribute("height");
+    clearTimeout(settleT);
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt || "";
+    vw.setAttribute("aria-label", t.getAttribute("aria-label") || (EN ? "Enlarged image" : "Imagem ampliada"));
+    vw.className = "vw is-" + st.mode + " is-ready";
+    syncNav();
+    fit(); apply();
+    if (!reduceMotion) {
+      img.animate([{ opacity: 0, translate: (dir * 40) + "px 0" }, { opacity: 1, translate: "0 0" }],
+        { duration: 320, easing: EASE });
+    }
+  }
+  prevBtn.addEventListener("click", function (e) { e.stopPropagation(); go(-1); });
+  nextBtn.addEventListener("click", function (e) { e.stopPropagation(); go(1); });
 
   /* ---------- fechar ---------- */
   function close() {
@@ -204,10 +263,12 @@
 
   /* ---------- arrastar (mãozinha) e pinça no toque ---------- */
   var pts = new Map(), pinch = null, moved = false;
+  var swipe = null;
   stage.addEventListener("pointerdown", function (e) {
     if (!st || busy) return;
     if (e.button !== undefined && e.button !== 0) return;
     moved = false;
+    swipe = st.s <= 1.01 ? { x: e.clientX, y: e.clientY } : null;
     // sem zoom, o mouse não arrasta: o clique amplia (na imagem) ou fecha (fora dela)
     if (st.s <= 1.01 && e.pointerType === "mouse") return;
     stage.setPointerCapture(e.pointerId);
@@ -236,6 +297,17 @@
     }
   });
   function endPointer(e) {
+    // sem zoom, deslizar o dedo para o lado passa de imagem; senão a imagem volta ao centro
+    if (st && swipe && pts.size === 1 && st.s <= 1.01 && e.type === "pointerup") {
+      var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2 && st.group.length > 1) {
+        pts.clear(); pinch = null; stage.classList.remove("is-dragging");
+        go(dx < 0 ? 1 : -1);
+        return;
+      }
+      st.tx = st.fx; st.ty = st.fy; apply();
+    }
     pts.delete(e.pointerId);
     if (pts.size < 2) pinch = null;
     if (!pts.size) { stage.classList.remove("is-dragging"); if (st) settle(); }
@@ -263,7 +335,13 @@
       e.preventDefault(); e.stopPropagation();   // não fecha o case junto
       close();
     } else if (e.key === "Tab") {
-      e.preventDefault(); closeBtn.focus();      // o foco fica no visualizador
+      // o foco circula só entre os botões do visualizador
+      e.preventDefault();
+      var btns = [closeBtn, prevBtn, nextBtn].filter(function (b) { return !b.disabled && b.offsetParent !== null; });
+      var k = btns.indexOf(document.activeElement);
+      btns[(k + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+    } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1);
     } else if ((e.key === "+" || e.key === "=" || e.key === "-")) {
       zoomAt(window.innerWidth / 2, window.innerHeight / 2, st.s * (e.key === "-" ? 1 / 1.25 : 1.25));
     }

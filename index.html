@@ -32,9 +32,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arbutus+Slab&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&family=Inter+Tight:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=mvk43ouh">
-  <link rel="stylesheet" href="css/styles.css?v=mvk43ouh">
-  <link rel="stylesheet" href="css/case-page.css?v=mvk43ouh">
+  <link rel="stylesheet" href="css/tokens.css?v=mvs705mi">
+  <link rel="stylesheet" href="css/styles.css?v=mvs705mi">
+  <link rel="stylesheet" href="css/case-page.css?v=mvs705mi">
 </head>
 <body>
 <!--BODY-START-->
@@ -223,7 +223,7 @@
           </figure>
           <div class="about-text">
             <h3 class="about-name">Vanessa Sousa</h3>
-            <p class="ds-body">Oie! 👋 Sou UX/UI Designer e desenho produtos desde 2021. Acredito em design centrado no usuário e meu objetivo é projetar telas que os usuários gostem de usar. Amo ensinar (palestras, workshops, aulas...) sobre os assuntos que estudo, principalmente sobre design systems e IA no contexto de interfaces e experiência do usuário.</p>
+            <p class="ds-body">Oie! 👋 Sou UX/UI Designer e desenho produtos desde 2022. Acredito em design centrado no usuário e meu objetivo é projetar telas que os usuários gostem de usar. Amo ensinar (palestras, workshops, aulas...) sobre os assuntos que estudo, principalmente sobre design systems e IA no contexto de interfaces e experiência do usuário.</p>
             <ul class="about-meta">
               <li><i data-lucide="heart-handshake" aria-hidden="true"></i>Voluntária <a class="about-link" href="https://www.instagram.com/uxfor.br/" target="_blank" rel="noopener">@uxfor.br</a></li>
               <li><i data-lucide="graduation-cap" aria-hidden="true"></i>Análise e Desenvolvimento de Sistemas ∙ Unifor</li>
@@ -252,7 +252,7 @@
               <span class="timeline-when">Jan · Nov 2023</span>
               <div class="timeline-body">
                 <h4 class="ds-label">Cotabox</h4>
-                <p class="about-role">São Paulo · remoto</p>
+                <p class="about-role">UX/UI Designer · São Paulo · remoto</p>
                 <p class="ds-body">Fiz melhorias em um produto B2B seguindo o design system e o processo de design da empresa, junto com os times de produto e desenvolvimento.</p>
               </div>
             </li>
@@ -260,14 +260,15 @@
               <span class="timeline-when">Fev 2022 · 2025</span>
               <div class="timeline-body">
                 <h4 class="ds-label">Instituto Iracema de Pesquisa e Inovação</h4>
-                <p class="about-role">Ceará</p>
+                <p class="about-role">UX/UI Designer · Ceará</p>
                 <p class="ds-body">Conduzi pesquisas e testes de usabilidade em projetos de acessibilidade, saúde e mobilidade urbana, com usuários em sua maioria cegos ou com baixa visão. Criei, prototipei e testei telas web e mobile junto com os desenvolvedores.</p>
               </div>
             </li>
             <li>
-              <span class="timeline-when">Desde 2020</span>
+              <span class="timeline-when">Desde 2022</span>
               <div class="timeline-body">
                 <h4 class="ds-label">Freelancer</h4>
+                <p class="about-role">UX/UI Designer</p>
                 <p class="ds-body">Projetos de UX/UI e trabalhos gráficos: posts para redes sociais, ilustrações e diagramação.</p>
               </div>
             </li>
@@ -303,9 +304,22 @@
 
   <!-- ================= Rodapé ================= -->
   <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <p>Desenvolvido por Vanessa Sousa</p>
-      <a class="site-footer-top" href="#inicio">Voltar para o início <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+    <div class="container">
+      <!-- contato: aparece no fim da home e de cada case (o build copia este rodapé para os cases) -->
+      <section class="site-footer-cta" aria-label="Contato">
+        <div class="site-footer-cta-text">
+          <h2 class="site-footer-title">Vamos conversar?</h2>
+          <p>Me mande um e-mail ou me encontre no LinkedIn.</p>
+        </div>
+        <div class="site-footer-actions">
+          <a class="btn btn-default" href="mailto:vanne.dsgn@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>vanne.dsgn@gmail.com</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/vanne-dsg/" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+        </div>
+      </section>
+      <div class="site-footer-inner">
+        <p>Desenvolvido por Vanessa Sousa</p>
+        <a class="site-footer-top" href="#inicio">Voltar para o início <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+      </div>
     </div>
   </footer>
 
@@ -407,11 +421,11 @@
               <ol class="cs-cols cs-route-cols" aria-label="Caminho da dívida até a cobrança" data-reveal>
                 <li>
                   <div class="cs-item-head"><h3 class="ds-label">Dívida no órgão de origem</h3></div>
-                  <p class="ds-body">Um órgão do estado (como secretarias, autarquias), gera multas que não foram pagas e a dívida precisa ser enviada à procuradoria para ser cobrada.</p>
+                  <p class="ds-body">Um órgão do estado (como secretarias, autarquias) gera multas que não foram pagas, e a dívida precisa ser enviada à procuradoria para ser cobrada.</p>
                 </li>
                 <li class="is-me">
                   <div class="cs-item-head"><h3 class="ds-label">Solicitação da dívida</h3><span class="ds-tag">Estamos aqui!</span></div>
-                  <p class="ds-body">O servidor do órgão informa os dados da dívida, os devedores e os débitos e envia a solicitação. Depois, acompanha o status e corrige ou responde quando a procuradoria aponta um problema.</p>
+                  <p class="ds-body">O servidor do órgão informa os dados da dívida, os devedores e os débitos, e envia a solicitação. Depois, acompanha o status e corrige ou responde quando a procuradoria aponta um problema.</p>
                 </li>
                 <li>
                   <div class="cs-item-head"><h3 class="ds-label">Gerenciamento da dívida</h3><i data-lucide="arrow-up-right" class="cs-item-go" aria-hidden="true"></i></div>
@@ -495,7 +509,7 @@
         <section class="cs-section container" id="cs-problema" aria-labelledby="cs-problema-t">
           <header class="cs-head" data-reveal>
             <h2 class="ds-section" id="cs-problema-t">Problema</h2>
-            <p class="ds-body">Percorri o fluxo de envio no sistema antigo como se fosse um servidor e fui anotando cada ponto onde ele poderia ter dificuldade e levantei possíveis soluções. O que acontecia depois do envio foi relatado pelos stakeholders.</p>
+            <p class="ds-body">Percorri o fluxo de envio no sistema antigo como se fosse um servidor, anotando cada ponto em que ele poderia ter dificuldade e levantando possíveis soluções. O que acontecia depois do envio foi relatado pelos stakeholders.</p>
           </header>
           <div data-reveal>
             <figure class="cs-diagram cs-diagram--board" data-viewer="diagram" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar o quadro de problemas e soluções">
@@ -511,14 +525,14 @@
           <div class="container">
             <header class="cs-head" data-reveal>
               <h2 class="ds-section" id="cs-redesenho-t">Redesenho do fluxo</h2>
-              <p class="ds-body">Quando apresentei as soluções aos stakeholders, surgiram outras questões que vieram de pedidos deles, do prazo, e do que era viável tecnicamente. Essas decisões foram negociadas e iteraram o fluxo final.</p>
+              <p class="ds-body">Quando apresentei as soluções aos stakeholders, surgiram outras questões que vieram de pedidos deles, do prazo e do que era viável tecnicamente. Essas decisões foram negociadas e moldaram o fluxo final.</p>
             </header>
 
             <ol class="cs-decisions" data-reveal>
               <li><h3 class="ds-label">01.&nbsp; Mesma base visual do sistema de gestão</h3><p class="ds-body">Os dois sistemas precisavam sair rápido. Então <strong>reaproveitei fluxo, componentes e comportamentos</strong> que eu já tinha desenhado para o Sistema de Gestão.</p></li>
-              <li><h3 class="ds-label">02.&nbsp; Uma inscrição por solicitação</h3><p class="ds-body">Isso significa anexar o mesmo documento e repetir o número do processo em cada inscrição. Escolhemos assim porque misturar várias inscrições no mesmo cadastro <strong>gerava conflito</strong>. Em compensação o preenchimento do formulário ficou <strong>mais linear e intuitivo</strong>.</p></li>
+              <li><h3 class="ds-label">02.&nbsp; Uma inscrição por solicitação</h3><p class="ds-body">Isso significa anexar o mesmo documento e repetir o número do processo em cada inscrição. Escolhemos assim porque misturar várias inscrições no mesmo cadastro <strong>gerava conflito</strong>. Em compensação, o preenchimento do formulário ficou <strong>mais linear e intuitivo</strong>.</p></li>
               <li><h3 class="ds-label">03.&nbsp; Campos definidos pela origem</h3><p class="ds-body">No Sistema de Gestão, que também desenhei, quem tem permissão, ao cadastrar a origem da dívida, <strong>seleciona quais campos aparecem</strong> no cadastro da solicitação para cada órgão.</p></li>
-              <li><h3 class="ds-label">04.&nbsp; Histórico de edições da solicitação</h3><p class="ds-body">O servidor agora poderia solicitar edições, então elas deveriam ser registradas. <strong>Junto com o time de desenvolvimento</strong>, pelo prazo e viabilidade técnica, decidimos que cada edição viraria uma nova solicitação, agrupada na original por uma seta de expandir.</p></li>
+              <li><h3 class="ds-label">04.&nbsp; Histórico de edições da solicitação</h3><p class="ds-body">O servidor agora poderia solicitar edições, então elas deveriam ser registradas. <strong>Junto com o time de desenvolvimento</strong>, pelo prazo e pela viabilidade técnica, decidimos que cada edição viraria uma nova solicitação, agrupada na original por uma seta de expandir.</p></li>
               <li><h3 class="ds-label">05.&nbsp; Timeline do status da solicitação</h3><p class="ds-body">Foi sugerido um botão de histórico ao lado do status, numa tabela que já tinha muitas colunas e informações. Sugeri que a própria pill ficasse clicável e levasse ao histórico, <strong>sem ocupar mais espaço</strong>.</p></li>
             </ol>
 
@@ -548,7 +562,7 @@
                   <li>Os campos bloqueados vinham preenchidos com dados que o sistema já tinha. Como não eram editáveis, não precisavam aparecer.</li>
                   <li>O tipo de procedimento era sempre "solicitação de inscrição", que é justamente a ação que o usuário está fazendo.</li>
                   <li>Campos como placa e chassi apareciam para todo órgão. O servidor precisava saber de antemão quais se aplicavam à dívida dele.</li>
-                  <li>Os anexos ficavam numa aba separada, o servidor precisava ler um texto para saber o que anexar.</li>
+                  <li>Os anexos ficavam numa aba separada, e o servidor precisava ler um texto para saber o que anexar.</li>
                 </ul>
               </div>
             </article>
@@ -558,7 +572,7 @@
               <div class="container cs-step-body">
                 <figure class="cs-shot cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a nova etapa de dados da dívida"><img src="assets/cases/v2/01-depois.webp" width="1738" height="978" loading="lazy" decoding="async" alt="Novo cadastro, etapa 1 de 3: dados da dívida com os campos do órgão, declaração e anexos na mesma etapa."><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure>
                 <ul class="cs-list cs-step-text">
-                  <li>Os campos com informações que o sistema já tinha saíram da tela, o servidor preenche só o que precisa.</li>
+                  <li>Os campos com informações que o sistema já tinha saíram da tela: o servidor preenche só o que precisa.</li>
                   <li>Aparecem só os campos definidos para o órgão, configurados no Sistema de Gestão.</li>
                   <li>Os anexos viraram uma seção desta etapa, e o tipo de documento é escolhido numa lista.</li>
                   <li>Os outros números viraram dois campos opcionais, tipo de número e número, para quando ainda forem necessários.</li>
@@ -572,7 +586,7 @@
                 <figure class="cs-shot cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a tela antiga de dados da dívida"><img src="assets/cases/v2/02-antes.webp" width="1740" height="978" loading="lazy" decoding="async" alt="Sistema antigo: aba Dados da Dívida com 14 campos, devedor, corresponsável e a lista de débitos e de inscrições na mesma tela."><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure>
                 <ul class="cs-list cs-step-text">
                   <li>14 campos apareciam de uma vez, vários travados sem dizer por quê.</li>
-                  <li>Só permitia adicionar um contato e endereço por devedor, o que tornava a cobrança mais difícil.</li>
+                  <li>Só permitia adicionar um contato e um endereço por devedor, o que tornava a cobrança mais difícil.</li>
                   <li>O servidor cadastrava os devedores numa aba e só na seguinte os ligava à inscrição. Era preciso saber de antemão que cada devedor podia pertencer a uma inscrição diferente.</li>
                   <li>Os débitos dividiam a tela com os dados da dívida e o vínculo com o devedor.</li>
                   <li>A lista de débitos não mostrava a soma, então o servidor não conferia o valor final.</li>
@@ -654,7 +668,7 @@
             </header>
             <ol class="cs-cols cs-next" data-reveal>
               <li><h3 class="ds-label">01.&nbsp; Devedor em drawer, com contato e endereço inline</h3><p class="ds-body">O drawer manteria a lista de devedores à vista e evitaria abrir um formulário por cima do outro para cadastrar contatos e endereços.</p></li>
-              <li><h3 class="ds-label">02.&nbsp; Etapa de revisão antes de enviar</h3><p class="ds-body">Uma tela de leitura final reunindo todos os dados preenchidos e atalhos para editar, o servidor poderia conferir a solicitação inteira antes de enviar.</p></li>
+              <li><h3 class="ds-label">02.&nbsp; Etapa de revisão antes de enviar</h3><p class="ds-body">Uma tela de leitura final, com todos os dados preenchidos e atalhos para editar, em que o servidor poderia conferir a solicitação inteira antes de enviar.</p></li>
               <li><h3 class="ds-label">03.&nbsp; Ação necessária já mostrando o motivo</h3><p class="ds-body">Com o motivo na própria mensagem, o servidor decide na hora se precisa editar ou só responder, sem abrir a solicitação.</p></li>
             </ol>
           </div>
@@ -676,6 +690,25 @@
           <button class="btn btn-outline" type="button" data-case-close><i data-lucide="arrow-left" aria-hidden="true"></i>Voltar para os projetos</button>
         </footer>
       </div>
+      <footer class="site-footer">
+      <div class="container">
+        <!-- contato: aparece no fim da home e de cada case (o build copia este rodapé para os cases) -->
+        <section class="site-footer-cta" aria-label="Contato">
+          <div class="site-footer-cta-text">
+            <h2 class="site-footer-title">Vamos conversar?</h2>
+            <p>Me mande um e-mail ou me encontre no LinkedIn.</p>
+          </div>
+          <div class="site-footer-actions">
+            <a class="btn btn-default" href="mailto:vanne.dsgn@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>vanne.dsgn@gmail.com</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/vanne-dsg/" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+          </div>
+        </section>
+        <div class="site-footer-inner">
+          <p>Desenvolvido por Vanessa Sousa</p>
+          <a class="site-footer-top" href="#inicio">Voltar para o início <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </footer>
     </article>
   </div>
 
@@ -731,7 +764,7 @@
         </div>
 
         <dl class="case-facts case-facts--4" data-fade>
-          <div><dt>Meu papel</dt><dd>Product Designer</dd></div>
+          <div><dt>Meu papel</dt><dd>UX/UI Designer</dd></div>
           <div><dt>Cliente</dt><dd>Procuradoria</dd></div>
           <div><dt>Equipe</dt><dd>1 designer, 1 analista de requisitos, 10 devs e 4 QAs</dd></div>
           <div><dt>Período</dt><dd>1 ano e 2 meses</dd></div>
@@ -773,7 +806,7 @@
         <section class="cs-section container" id="sg-caderno" aria-labelledby="sg-caderno-t">
           <header class="cs-head" data-reveal>
             <h2 class="ds-section" id="sg-caderno-t">Meu caderno</h2>
-            <p class="ds-body">Diagramas e mapas de jornada não eram uma entrega esperada, mas eu precisava deles para entender as regras de cada módulo e história de usuário. Então fazia tudo no meu caderno, durante e depois das reuniões.</p>
+            <p class="ds-body">Diagramas e mapas de jornada não eram uma entrega esperada, mas eu precisava deles para entender as regras de cada módulo e de cada história de usuário. Então fazia tudo no meu caderno, durante e depois das reuniões.</p>
           </header>
           <div class="cs-notebooks" data-reveal><figure class="cs-notebook cs-notebook--tall cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a foto 1 do caderno"><span class="cs-notebook-page"><img src="assets/cases/sgdae/caderno-1.webp" width="1039" height="1280" loading="lazy" decoding="async" alt="Página do caderno com o fluxo de pagamentos desenhado à mão: busca de inscrições, tipo de dedução, classificação e parcelamento."></span><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure><figure class="cs-notebook cs-notebook--wide cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a foto 2 do caderno"><span class="cs-notebook-page"><img src="assets/cases/sgdae/caderno-2.webp" width="1280" height="997" loading="lazy" decoding="async" alt="Página do caderno com rascunhos de telas de consulta, filtros e relatórios, e anotações de dúvidas."></span><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure><figure class="cs-notebook cs-notebook--wide cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a foto 3 do caderno"><span class="cs-notebook-page"><img src="assets/cases/sgdae/caderno-3.webp" width="1280" height="1056" loading="lazy" decoding="async" alt="Página do caderno com uma lista de ajustes e dúvidas sobre cadastro, filtros e mobile."></span><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure></div>
         </section>
@@ -806,7 +839,7 @@
         <section class="cs-section container" id="sg-ds" aria-labelledby="sg-ds-t">
           <header class="cs-head" data-reveal>
             <h2 class="ds-section" id="sg-ds-t">Design system</h2>
-            <p class="ds-body">O sistema é desenvolvido em Angular, então construí a maior parte dos componentes com base na biblioteca PrimeNG, que o time já usava. Assim, o desenvolvimento não precisava criar componentes do zero. Para as necessidades que a biblioteca não cobria, criei componentes específicos, e toda a estrutura de tokens foi criada por mim, e é ela que dá ao sistema uma identidade própria sobre a biblioteca.</p>
+            <p class="ds-body">O sistema é desenvolvido em Angular, então construí a maior parte dos componentes com base na biblioteca PrimeNG, que o time já usava. Assim, o desenvolvimento não precisava criar componentes do zero. Para as necessidades que a biblioteca não cobria, criei componentes específicos. Toda a estrutura de tokens foi criada por mim, e é ela que dá ao sistema uma identidade própria sobre a biblioteca.</p>
             <p class="ds-body">O design system evoluiu e foi sendo documentado ao longo do projeto, e hoje é a referência entregue ao desenvolvimento.</p>
           </header>
           <div class="cs-media" data-reveal><figure class="cs-shot cs-shot--flat cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a visão geral do design system"><img src="assets/cases/sgdae/ds-overview.webp" width="2858" height="1708" loading="lazy" decoding="async" alt="Visão geral do design system: paleta, botões, controles, tipografia, tabela, campos, feedback, diálogo, status e navegação."><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure></div>
@@ -862,7 +895,7 @@
             <p class="ds-body cs-flow-intro" data-reveal>Contribuintes iam pessoalmente à procuradoria perguntar quanto pagariam à vista, com o desconto de um edital, ou parcelando. O sistema antigo não fazia esse cálculo, e muitas vezes o contribuinte era orientado a calcular por conta própria ou a procurar outro sistema, depois de já ter se deslocado até lá.</p>
               <div class="cs-flow-row" data-reveal>
                 <figure class="cs-shot cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a consulta de deduções"><img src="assets/cases/sgdae/web-deducoes.webp" width="2100" height="1182" loading="lazy" decoding="async" alt="Consulta de deduções separadas por tipo, com status, saldo e dias de atraso."><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure>
-                <div class="cs-flow-text"><p class="ds-body">As deduções ficam separadas por tipo, à vista, parcelado e compensação, com o status, o saldo e os dias de atraso de cada uma. A simulação começa por aqui.</p></div>
+                <div class="cs-flow-text"><p class="ds-body">As deduções ficam separadas por tipo (à vista, parcelado e compensação), com o status, o saldo e os dias de atraso de cada uma. A simulação começa por aqui.</p></div>
               </div>
               <div class="cs-flow-row" data-reveal>
                 <figure class="cs-shot cs-photo" data-viewer="photo" data-cursor="Clique para bisbilhotar" role="button" tabindex="0" aria-label="Ampliar a tela de simulação"><img src="assets/cases/sgdae/web-simular.webp" width="2100" height="1182" loading="lazy" decoding="async" alt="Simulação de dedução: inscrições selecionadas na tabela e, ao lado, tipo de pagamento, desconto e o resumo com o valor original e o valor com desconto."><span class="cs-expand cs-expand--photo" aria-hidden="true"><i data-lucide="maximize-2"></i></span></figure>
@@ -874,7 +907,7 @@
         <section class="cs-section is-band" id="sg-proximos" aria-labelledby="sg-proximos-t">
           <div class="container">
             <header class="cs-head" data-reveal><h2 class="ds-section" id="sg-proximos-t">Próximos passos</h2></header>
-            <ol class="cs-rowlist" data-reveal><li><span class="cs-rowlist-n">01</span><div><p class="ds-body">Acompanhar os usuários usando o sistema, para recolher feedbacks reais.</p></div></li><li><span class="cs-rowlist-n">02</span><div><p class="ds-body">Fazer testes de usabilidade após o lançamento, começando pela visualização da inscrição, que é o fluxo mais usado. Depois, a simulação de pagamento, medindo quantas consultas dos contribuintes viram deduções.</p></div></li><li><span class="cs-rowlist-n">03</span><div><p class="ds-body">Melhorar o fluxo e a usabilidade de algumas telas de cadastro, para deixar os formulários menos densos.</p></div></li></ol>
+            <ol class="cs-rowlist" data-reveal><li><span class="cs-rowlist-n">01</span><div><p class="ds-body">Acompanhar os usuários no uso do sistema para recolher feedbacks reais.</p></div></li><li><span class="cs-rowlist-n">02</span><div><p class="ds-body">Fazer testes de usabilidade após o lançamento, começando pela visualização da inscrição, que é o fluxo mais usado. Depois, a simulação de pagamento, medindo quantas consultas dos contribuintes viram deduções.</p></div></li><li><span class="cs-rowlist-n">03</span><div><p class="ds-body">Melhorar o fluxo e a usabilidade de algumas telas de cadastro, para deixar os formulários menos densos.</p></div></li></ol>
           </div>
         </section>
 
@@ -882,6 +915,25 @@
           <button class="btn btn-outline" type="button" data-case-close><i data-lucide="arrow-left" aria-hidden="true"></i>Voltar para os projetos</button>
         </footer>
       </div>
+      <footer class="site-footer">
+      <div class="container">
+        <!-- contato: aparece no fim da home e de cada case (o build copia este rodapé para os cases) -->
+        <section class="site-footer-cta" aria-label="Contato">
+          <div class="site-footer-cta-text">
+            <h2 class="site-footer-title">Vamos conversar?</h2>
+            <p>Me mande um e-mail ou me encontre no LinkedIn.</p>
+          </div>
+          <div class="site-footer-actions">
+            <a class="btn btn-default" href="mailto:vanne.dsgn@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>vanne.dsgn@gmail.com</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/vanne-dsg/" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+          </div>
+        </section>
+        <div class="site-footer-inner">
+          <p>Desenvolvido por Vanessa Sousa</p>
+          <a class="site-footer-top" href="#inicio">Voltar para o início <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </footer>
     </article>
   </div>
 
@@ -1166,7 +1218,7 @@
           </div>
         </section>
 
-        <!-- O que mudou no uso do app -->
+        <!-- Projeção: o que mudou no uso do app -->
         <section class="cs-section container" id="on-mudou" aria-labelledby="on-mudou-t">
           <header class="cs-head" data-reveal>
             <h2 class="ds-section" id="on-mudou-t">O que mudou no uso do app</h2>
@@ -1199,6 +1251,25 @@
           <button class="btn btn-outline" type="button" data-case-close><i data-lucide="arrow-left" aria-hidden="true"></i>Voltar para os projetos</button>
         </footer>
       </div>
+      <footer class="site-footer">
+      <div class="container">
+        <!-- contato: aparece no fim da home e de cada case (o build copia este rodapé para os cases) -->
+        <section class="site-footer-cta" aria-label="Contato">
+          <div class="site-footer-cta-text">
+            <h2 class="site-footer-title">Vamos conversar?</h2>
+            <p>Me mande um e-mail ou me encontre no LinkedIn.</p>
+          </div>
+          <div class="site-footer-actions">
+            <a class="btn btn-default" href="mailto:vanne.dsgn@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>vanne.dsgn@gmail.com</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/vanne-dsg/" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+          </div>
+        </section>
+        <div class="site-footer-inner">
+          <p>Desenvolvido por Vanessa Sousa</p>
+          <a class="site-footer-top" href="#inicio">Voltar para o início <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </footer>
     </article>
   </div>
 
@@ -1237,7 +1308,7 @@
         <div class="cs-hero">
           <div class="cs-hero-text">
             <h1 class="case-page-title" id="case-cabine-title" data-flip="title">Cabine de fotos para um evento de design</h1>
-            <p class="ds-body case-page-lede" data-fade>Criei uma experiência de cabine de fotos com IA, da concepção visual à experiência funcional, em apenas um dia e sem escrever uma linha de código.</p>
+            <p class="ds-body case-page-lede" data-fade>Criei uma experiência de cabine de fotos com IA, da concepção visual à experiência funcional, <strong>em apenas um dia e sem escrever uma linha de código.</strong></p>
             <ul class="case-tags case-page-tags" aria-label="Tags" data-flip="tags"><li>Design com IA</li><li>Projeto voluntário</li></ul>
           </div>
           <figure class="case-hero-shot cs-hero-img" data-fade>
@@ -1257,9 +1328,9 @@
         <section class="cs-section container" id="cb-objetivo" aria-labelledby="cb-objetivo-t">
           <header class="cs-head" data-fade>
             <h2 class="ds-section" id="cb-objetivo-t">Objetivo</h2>
-            <p class="ds-body">Fui a um evento que aconteceu no mesmo espaço que o evento da comunidade iria acontecer uma semana depois, lá tinha uma cabine de estudos individual, e a gente pensou: por que não utilizar esse espaço para fazer uma cabine de fotos pro nosso evento?</p>
+            <p class="ds-body">Fui a um evento no mesmo espaço onde, uma semana depois, aconteceria o evento da comunidade. Lá tinha uma cabine de estudos individual, e a gente pensou: por que não usar esse espaço para fazer uma cabine de fotos pro nosso evento?</p>
           </header>
-          <ol class="cs-numlist" data-fade><li><span class="cs-numlist-n">01</span><p class="ds-body">Possibilitar que os participantes registrassem o evento com uma <strong>experiência diferente e divertida.</strong></p></li><li><span class="cs-numlist-n">02</span><p class="ds-body">Cada <strong>stories postado</strong> levaria a identidade visual do evento e o <a class="cs-inline-link" href="https://www.instagram.com/uxfor.br/" target="_blank" rel="noopener">@uxfor.br</a>.</p></li></ol>
+          <ol class="cs-numlist" data-fade><li><span class="cs-numlist-n">01</span><p class="ds-body">Possibilitar que os participantes registrassem o evento com uma <strong>experiência diferente e divertida.</strong></p></li><li><span class="cs-numlist-n">02</span><p class="ds-body">Cada <strong>story postado</strong> levaria a identidade visual do evento e o <a class="cs-inline-link" href="https://www.instagram.com/uxfor.br/" target="_blank" rel="noopener">@uxfor.br</a>.</p></li></ol>
         </section>
 
         <section class="cs-section is-band" id="cb-desafios" aria-labelledby="cb-desafios-t">
@@ -1335,17 +1406,36 @@
           <button class="btn btn-outline" type="button" data-case-close><i data-lucide="arrow-left" aria-hidden="true"></i>Voltar para os projetos</button>
         </footer>
       </div>
+      <footer class="site-footer">
+      <div class="container">
+        <!-- contato: aparece no fim da home e de cada case (o build copia este rodapé para os cases) -->
+        <section class="site-footer-cta" aria-label="Contato">
+          <div class="site-footer-cta-text">
+            <h2 class="site-footer-title">Vamos conversar?</h2>
+            <p>Me mande um e-mail ou me encontre no LinkedIn.</p>
+          </div>
+          <div class="site-footer-actions">
+            <a class="btn btn-default" href="mailto:vanne.dsgn@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>vanne.dsgn@gmail.com</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/vanne-dsg/" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+          </div>
+        </section>
+        <div class="site-footer-inner">
+          <p>Desenvolvido por Vanessa Sousa</p>
+          <a class="site-footer-top" href="#inicio">Voltar para o início <i data-lucide="arrow-up" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </footer>
     </article>
   </div>
 
 <!--BODY-END-->
 
   <script src="https://cdn.jsdelivr.net/npm/lucide@1.48.0/dist/umd/lucide.min.js"></script>
-  <script src="js/main.js?v=mvk43ouh"></script>
-  <script src="js/grid-trail.js?v=mvk43ouh"></script>
-  <script src="js/case-view.js?v=mvk43ouh"></script>
-  <script src="js/case-page.js?v=mvk43ouh"></script>
-  <script src="js/viewer.js?v=mvk43ouh"></script>
-  <script src="js/smooth-wheel.js?v=mvk43ouh"></script>
+  <script src="js/main.js?v=mvs705mi"></script>
+  <script src="js/grid-trail.js?v=mvs705mi"></script>
+  <script src="js/case-view.js?v=mvs705mi"></script>
+  <script src="js/case-page.js?v=mvs705mi"></script>
+  <script src="js/viewer.js?v=mvs705mi"></script>
+  <script src="js/smooth-wheel.js?v=mvs705mi"></script>
 </body>
 </html>

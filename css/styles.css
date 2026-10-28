@@ -475,7 +475,7 @@ html.lenis, html.lenis body { height: auto; }
 .brand-icon { width: 14px; height: 14px; flex-shrink: 0; fill: currentColor; }
 .about-tag { gap: 8px; }
 .about-tag svg:not(.brand-icon) { width: 14px; height: 14px; }
-.about-actions .btn .brand-icon { width: 16px; height: 16px; }
+.about-actions .btn .brand-icon, .site-footer-actions .btn .brand-icon { width: 16px; height: 16px; }
 
 /* experiência em linha do tempo: data à esquerda, ponto e linha, conteúdo à direita */
 .timeline { list-style: none; margin: 0; padding: 0; }
@@ -809,8 +809,26 @@ html.figma-on, html.figma-on * { cursor: none !important; }
   overflow-y: auto; overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
+/* com o case aberto, só a barra de rolagem do case aparece: a da página de trás some
+   (e com ela a faixa lateral onde a home aparecia por baixo). A posição da home não muda. */
+html.case-open { overflow: hidden; scrollbar-width: none; scrollbar-gutter: auto; }
+html.case-open::-webkit-scrollbar { display: none; width: 0; }
+/* barra de rolagem do case: desenhada pelo site (fundo da página e alça arredondada),
+   para não ficar transparente mostrando a home por trás e para dar para arrastar no Safari */
+.case-view { scrollbar-color: color-mix(in srgb, var(--color-text) 30%, transparent) var(--background); }
+.case-view::-webkit-scrollbar { width: 14px; background: var(--background); }
+.case-view::-webkit-scrollbar-track { background: var(--background); }
+.case-view::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-text) 30%, transparent);
+  border: 4px solid var(--background); border-radius: 999px; min-height: 40px;
+}
+.case-view::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--color-text) 45%, transparent); }
 .case-view[hidden] { display: none; }
 .case-view-bg { position: fixed; inset: 0; z-index: -1; background: var(--background); }
+/* aberto e parado: o fundo fica na própria página do case. A camada fixa (usada só na animação)
+   ficava por cima da barra de rolagem, que não aparecia direito e não dava para arrastar */
+.case-view.is-settled { background: var(--background); }
+.case-view.is-settled > .case-view-bg { display: none; }
 .case-view-scroll { position: relative; min-height: 100%; }
 .case-view ::selection { background: #dbeafe; color: #1e3a8a; }
 
@@ -1053,6 +1071,27 @@ html.figma-on, html.figma-on * { cursor: none !important; }
   position: relative; z-index: 12;
   background: var(--color-surface-band-solid);
   border-top: 1px solid var(--color-border);
+}
+/* contato no rodapé: título e texto à esquerda, e-mail e LinkedIn à direita */
+.site-footer-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap;
+  padding-block: clamp(48px, 6vw, 72px);
+  border-bottom: 1px solid var(--color-border);
+}
+.site-footer-title {
+  margin: 0 0 8px;
+  font-family: var(--text-heading-family); font-weight: var(--text-heading-weight);
+  font-size: var(--text-heading-size); line-height: var(--text-heading-lh); letter-spacing: var(--text-heading-ls);
+  color: var(--color-text);
+}
+.site-footer-cta-text p {
+  margin: 0;
+  font-family: var(--text-body-family); font-size: var(--text-body-size); line-height: var(--text-body-lh); color: var(--color-text-muted);
+}
+.site-footer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .site-footer-actions { width: 100%; flex-direction: column; }
+  .site-footer-actions .btn { width: 100%; height: 44px; }
 }
 .site-footer-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;

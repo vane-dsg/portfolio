@@ -226,6 +226,13 @@
   // links do menu e da hero: rolagem suave até a seção, com a navegação à mostra
   document.querySelectorAll('a[href$="#trabalho"]:not(.case-card), a[href$="#inicio"], a[href$="#sobre"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
+      // "Voltar para o início" no rodapé de um case: sobe o próprio case
+      var inCase = a.closest(".case-view");
+      if (inCase) {
+        e.preventDefault();
+        inCase.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        return;
+      }
       var id = a.getAttribute("href").split("#")[1];
       var target = document.getElementById(id);
       if (!target) return;
