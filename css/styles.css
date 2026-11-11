@@ -949,6 +949,8 @@ html.case-open::-webkit-scrollbar { display: none; width: 0; }
   font-family: var(--text-tag-family); font-size: var(--text-tag-size); font-weight: var(--text-tag-weight); line-height: var(--text-tag-lh);
   color: var(--color-text); white-space: nowrap;
 }
+/* divisória entre os cargos na pílula da hero */
+.hero-pill-sep { margin-inline: 8px; color: var(--color-text-muted); }
 /* conteúdo da hero ~7% da altura da tela acima do centro.
    Em telas baixas o deslocamento diminui para o texto não encostar na navegação. */
 @media (min-width: 640px) {
