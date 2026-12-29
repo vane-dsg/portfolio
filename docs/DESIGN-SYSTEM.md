@@ -66,9 +66,9 @@ As colunas de valor são preenchidas por `npm run docs`, que lê o arquivo de es
 | `--color-bar-hover` | `#414141` | igual | O mesmo, com o mouse em cima | `.vw-btn:hover` em `ImageViewer.css` |
 | `--color-bar-line` | `rgb(255 255 255 / .12)` | igual | Contorno interno e divisória da barra | `.dock-side` em `Dock.css` |
 | `--shape-rose` | `#f99dc0` | igual | Capa da Cabine de fotos, faixa rosa | `cor: "rose"` no `index.jsx` do case |
-| `--shape-sky` | `#c0eeff` | igual | Lâmpada; livre para um case novo | `cor: "sky"` |
+| `--shape-sky` | `#c0eeff` | igual | Lâmpada e capa do card confidencial | `cor: "sky"` |
 | `--shape-yellow` | `#ffcf3f` | igual | Livre para um case novo | `cor: "yellow"` |
-| `--shape-lilac` | `#c9b0ff` | igual | Caneta e capa do card confidencial | `cor: "lilac"` |
+| `--shape-lilac` | `#c9b0ff` | igual | Caneta; livre para um case novo | `cor: "lilac"` |
 | `--shape-mint` | `#caf2df` | igual | Capa da Sala Braille | `cor: "mint"` |
 | `--shape-teal` | `#299593` | igual | Capa do Meu Ônibus | `cor: "teal"` |
 
@@ -201,7 +201,7 @@ Todos ficam em `src/components/`. Antes de criar um, procure aqui.
 - **Projetos profissionais:** dois por linha a partir de 1000 px, com a capa em cima (proporção 456 × 452), categoria, título, descrição e botão. Os dois têm a mesma altura, e o botão fica preso à base. De 761 a 999 px, um por linha, com a capa ao lado do texto. Até 760 px, um por linha, com a capa em cima (proporção 1,6).
 - **Projetos autorais:** dois por linha, menores, sem descrição e com o "Ver case" só em texto. Até 760 px, um por linha, com a capa à esquerda.
 - **Selo "Confidencial":** no canto superior direito da capa, na faixa livre acima do aparelho. Cadeado de 14 px e texto de 14 px, sobre um tom mais claro da cor da capa. É secundário: a capa não escurece e o card funciona como os outros.
-- **Capa do card confidencial:** `assets/externos/capa-abstrata.svg`, desenhada para o portfólio. Notebook e celular com formas abstratas nas cores do site, planos desfocados ao fundo e um plano nítido com o contorno de seleção. Não use tela, dado, menu ou logotipo de produto nessa capa, nem borrados.
+- **Capa do card confidencial:** `assets/externos/capa-abstrata.svg`, desenhada para o portfólio no padrão das outras: notebook e celular de frente, sobre cor sólida (`--shape-sky`). A interface é genérica e sem texto, com gráficos, documento e ícones do setor público. Não use tela, dado, menu ou logotipo de produto nessa capa, nem borrados.
 
 ## No celular
 
