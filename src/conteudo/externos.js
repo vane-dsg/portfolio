@@ -6,7 +6,7 @@ export default [
     id: "pge-ce",
     grupo: "profissionais",
     ordem: 2, // posição dentro do bloco, junto com os cases
-    capa: { arquivo: "externos/capa-abstrata.svg", cor: "sky", lado: "right" }, // ilustração original, com uma interface genérica
+    capa: { arquivo: "externos/capa-gestao.webp", cor: "sky", lado: "right" }, // tela fictícia, desenhada para o portfólio
     link: { url: "https://www.ce.gov.br/pge/2026/12/01/pge-ce-lanca-sistema-gestao-divida-ativa/", idioma: "pt-BR", icone: "out" },
     selo: "lock", // ícone do selo sobre a capa; o texto fica em card.selo. Sem esta linha, o card não tem selo
     textos: {
