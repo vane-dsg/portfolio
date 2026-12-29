@@ -239,7 +239,7 @@
     padding-block: 1px;
   }
 }
-/* os cards de um bloco: duas colunas, com quantas linhas forem precisas. Os da mesma linha têm a mesma altura */
+/* os cards de um bloco. Nos autorais, duas colunas, com quantas linhas forem precisas */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -247,28 +247,10 @@
   width: var(--w);
   margin-top: 92px;
 }
-/* projetos profissionais: capa em cima e texto embaixo, com o botão preso à base. Até 999 px, um card por linha, com a capa ao lado do texto */
-@media (min-width: 1000px) {
-  .project-grid--lead .case {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: 24px;
-    height: 100%;
-  }
-  .project-grid--lead .case-cover,
-  .project-grid--lead .case-body {
-    grid-area: auto;
-    min-height: 0;
-  }
-  .project-grid--lead h3 {
-    margin-top: 16px;
-  }
-}
-@media (max-width: 999px) {
-  .project-grid--lead {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 84px;
-  }
+/* projetos profissionais: um card por linha, com o texto à esquerda e a capa à direita */
+.project-grid--lead {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 84px;
 }
 /* projetos autorais: mesma moldura, etiqueta e cores, em escala menor */
 .project--compact .case {
