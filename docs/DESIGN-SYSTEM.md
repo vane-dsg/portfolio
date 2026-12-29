@@ -201,7 +201,7 @@ Todos ficam em `src/components/`. Antes de criar um, procure aqui.
 - **Projetos profissionais:** um por linha, em card largo, com categoria, título, descrição e botão à esquerda e a capa à direita (proporção 456 × 452). O botão fica preso à base. Até 760 px, a capa fica em cima (proporção 1,6).
 - **Projetos autorais:** dois por linha, menores, sem descrição e com o "Ver case" só em texto. Até 760 px, um por linha, com a capa à esquerda.
 - **Selo "Confidencial":** no canto superior direito da capa, na faixa livre acima do aparelho. Cadeado de 14 px e texto de 14 px, sobre um tom mais claro da cor da capa. É secundário: a capa não escurece e o card funciona como os outros.
-- **Capa do card confidencial:** `assets/externos/capa-sistema.webp`, no padrão das outras: notebook e celular de frente, sobre cor sólida (`--shape-sky`). A tela é fictícia, desenhada do zero, com lista, busca e status, e os textos são inventados e desfocados no próprio arquivo. Não use tela, dado, menu ou logotipo de produto nessa capa, nem borrados.
+- **Capa do card confidencial:** `assets/externos/capa-sistema-2.webp`, no padrão das outras: notebook e celular de frente, sobre cor sólida (`--shape-sky`). A tela é fictícia, desenhada do zero, com lista, busca e status, e os textos são inventados e desfocados no próprio arquivo. Não use tela, dado, menu ou logotipo de produto nessa capa, nem borrados.
 
 ## No celular
 
