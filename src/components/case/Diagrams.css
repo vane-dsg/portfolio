@@ -1,0 +1,72 @@
+/* Diagramas: blocos com o nome de quem age e as linhas que os ligam */
+.sg-note--head > div {
+  display: grid;
+  gap: 8px;
+}
+.sg-note--head h4 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+/* bloco: uma ação, com o nome da pessoa na etiqueta em cima */
+.st-do {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px;
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font-size: 15px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.st-do .ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text);
+}
+.st-do .sg-chip {
+  left: -1.5px;
+  bottom: calc(100% + 5.5px);
+}
+.st-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text) 46%, var(--color-bg));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (max-width: 360px) {
+  .st-do {
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  .st-do .ico {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (min-width: 561px) {
+  .st-do {
+    padding: 20px;
+    font-size: 16px;
+  }
+}
+@media (min-width: 901px) {
+  .st-do {
+    padding: 20px clamp(14px, 1.4vw, 20px);
+  }
+}
+/* imagem à esquerda e texto à direita: as maiúsculas do título ficam na altura do topo da imagem */
+@media (min-width: 721px) {
+  .st-study .st-txt {
+    margin-top: -9px;
+  }
+}

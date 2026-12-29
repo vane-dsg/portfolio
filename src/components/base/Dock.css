@@ -1,0 +1,258 @@
+/* Lista suspensa (idioma e seções) e a barra fixa do rodapé */
+.lang {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.ico--chev {
+  width: 16px;
+  height: 16px;
+}
+.lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 2;
+  padding: 8px;
+  border-radius: var(--radius-xl);
+  background: #1e1e1e;
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255/0.12),
+    0 10px 24px rgb(0 0 0/0.35);
+  visibility: hidden;
+}
+/* opções como nos menus do Figma: marca na atual, nome e sigla à direita; a opção sob o mouse ou com o foco fica azul */
+.gbtn.lang-opt {
+  display: flex;
+  width: 184px;
+  height: 36px;
+  min-height: 36px;
+  border-radius: var(--radius-m);
+  font: 500 15px/1 var(--font-body);
+}
+.lang-opt .gbtn-in {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 12px;
+  padding-inline: 10px 12px;
+  align-items: center;
+}
+.lang-opt .ico {
+  width: 18px;
+  height: 18px;
+}
+.lang-opt small {
+  color: rgb(255 255 255/0.62);
+  font-size: 14px;
+}
+.lang-menu:not(:hover) .lang-opt:focus,
+.lang-opt:hover {
+  outline: none;
+  background: var(--color-selection);
+}
+.lang-opt:focus-visible {
+  outline: none;
+}
+.lang-menu:not(:hover) .lang-opt:focus small,
+.lang-opt:hover small {
+  color: #fff;
+}
+/* Dock: navegação da home, com a composição da barra de ferramentas do Figma: ferramentas à esquerda, divisória e redes à direita, todas com o mesmo tamanho. Fica escura nos dois temas */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  height: 48px;
+  border-radius: var(--radius-xl);
+  background: var(--color-bar);
+  color: #fff;
+  white-space: nowrap;
+  box-shadow: var(--shadow-bar);
+}
+.dock-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 0 8px;
+}
+.dock-tools > nav {
+  display: flex;
+  gap: 12px;
+}
+.dock-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 0 12px;
+  border-left: 1px solid var(--color-bar-line);
+}
+.dock .gbtn {
+  height: 32px;
+  min-height: 32px;
+  border-radius: var(--radius-m);
+}
+.dock .dock-btn {
+  width: 32px;
+}
+.dock .dock-btn::after,
+.dock .lang > .gbtn::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+} /* área de toque na altura da barra */
+.dock .ico {
+  width: 20px;
+  height: 20px;
+}
+.dock .ico--brand {
+  stroke-width: 2;
+}
+.dock .dock-btn[aria-current="true"] {
+  background: var(--color-selection);
+}
+@media (hover: hover) {
+  .dock .dock-btn:not([aria-current="true"]):hover,
+  .dock .lang > .gbtn:hover {
+    background: rgb(255 255 255/0.1);
+  }
+}
+.dock .dock-btn::before {
+  content: attr(aria-label);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 16px);
+  translate: -50% 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-s);
+  background: var(--color-bg-raised);
+  color: var(--color-heading);
+  font: 500 var(--font-size-label)/1.4 var(--font-body);
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .dock .dock-btn:hover::before {
+    visibility: visible;
+  }
+}
+.dock .dock-btn:focus-visible::before {
+  visibility: visible;
+}
+.dock .lang {
+  align-self: auto;
+}
+.dock .lang > .gbtn {
+  gap: 6px;
+  padding-inline: 8px 4px;
+  font: 600 15px/1 var(--font-body);
+}
+.dock .lang .ico--chev {
+  width: 12px;
+  height: 12px;
+}
+.dock .lang-menu {
+  top: auto;
+  bottom: calc(100% + 14px);
+  right: auto;
+  left: 50%;
+  translate: -50% 0;
+}
+@media (max-width: 400px) {
+  .dock-tools,
+  .dock-tools > nav {
+    gap: 8px;
+  }
+  .dock-tools {
+    padding-right: 8px;
+  }
+  .dock-side {
+    gap: 8px;
+    padding-left: 8px;
+  }
+}
+.case-open .dock {
+  left: calc(50% - var(--sbw, 0px) / 2);
+}
+/* dock dos cases: a mesma da home, com as seções escritas; em telas pequenas, viram uma lista */
+/* "← Voltar" do topo do case: ao rolar para cima, ele reaparece no mesmo lugar, sobre a superfície da dock */
+.st-float {
+  position: fixed;
+  inset: 16px var(--sbw, 0px) auto 0;
+  z-index: 50;
+  visibility: hidden;
+  pointer-events: none;
+}
+.st-float .st-back {
+  border-radius: var(--radius-xl);
+  background: var(--color-bar);
+  color: #fff;
+  box-shadow: var(--shadow-bar);
+  pointer-events: auto;
+}
+.dock-tabs {
+  display: flex;
+  gap: 4px;
+}
+.dock-tab {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  height: 32px;
+  padding-inline: 11px;
+  border-radius: var(--radius-m);
+  font: 500 14px/32px var(--font-body);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.dock-tab::after {
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
+}
+.dock-tab[aria-current] {
+  background: var(--color-selection-strong);
+}
+.dock-tab:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .dock-tab:not([aria-current]):hover {
+    background: rgb(255 255 255/0.1);
+  }
+}
+.dock .dock-pick {
+  display: none;
+}
+@media (max-width: 760px) {
+  .dock--case .dock-side {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .dock-tabs {
+    display: none;
+  }
+  .dock .dock-pick {
+    display: flex;
+  }
+  .dock--case .dock-tools {
+    padding-inline: 8px;
+    gap: 8px;
+  }
+  .dock .dock-pick > .gbtn {
+    padding-inline: 10px 6px;
+    font-weight: 500;
+    background: rgb(255 255 255/0.1);
+  }
+}
+.st .dock {
+  left: calc(50% - var(--sbw, 0px) / 2);
+}

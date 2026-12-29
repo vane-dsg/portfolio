@@ -1,0 +1,35 @@
+/* números do resultado: o número na fonte dos títulos, o que ele mede e a comparação. As colunas são as mesmas das telas de celular */
+.kn {
+  display: grid;
+  gap: var(--space-visual);
+}
+.kn ul {
+  display: grid;
+  gap: 36px clamp(16px, 2.6vw, 36px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kn li {
+  display: grid;
+  align-content: start;
+}
+.kn strong {
+  color: var(--color-heading);
+  font: 400 var(--font-size-case-number)/1.1 var(--font-title);
+}
+.kn span {
+  margin-top: 12px;
+  color: var(--color-heading);
+  text-wrap: pretty;
+}
+.kn small {
+  margin-top: 6px;
+  font-size: var(--font-size-case-note);
+}
+@media (min-width: 721px) {
+  .kn ul {
+    grid-template-columns: repeat(3, minmax(0, 300px));
+    justify-content: space-between;
+  }
+}

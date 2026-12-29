@@ -1,0 +1,205 @@
+/* Abertura: a tela de uma ferramenta de design, com um cartão de 700 × 400 selecionado no centro. As peças se posicionam a partir do cartão */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  min-height: max(100svh, 660px);
+  padding: 120px var(--page-margin);
+}
+/* fundo da abertura e dos projetos: grade de 1px com as células alinhadas às linhas do quadro. */
+.canvas {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  clip-path: inset(0); /* o recorte vale também para a grade, que é fixa: ela fica parada e só o conteúdo rola */
+}
+.canvas::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) calc(50% + var(--grid-cell) / 2) 0 / var(--grid-cell) var(--grid-cell),
+    linear-gradient(var(--color-grid) 1px, transparent 1px) 0 -1px / var(--grid-cell) var(--grid-cell),
+    var(--color-bg);
+}
+.hero-logo {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  text-align: center;
+  font: italic 400 32px/1.2 var(--font-title);
+  color: var(--color-heading);
+}
+/* faixas. A direita encosta na lateral da tela. A esquerda é presa ao cartão: a borda dela cruza o topo sempre a uns 43px do canto, depois do rótulo "Intro". O laço cabe na margem e na altura da tela, e a ponta sai pela lateral */
+.canvas {
+  --rb: clamp(28px, 3.3vw, 60px);
+} /* espessura única de todas as faixas */
+.ribbon {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  stroke-width: var(--rb);
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.ribbon--phoneL,
+.ribbon--phoneR {
+  display: none;
+} /* as do celular: correm atrás do cartão, da borda de cima até embaixo dele */
+.ribbon--right {
+  --h: clamp(420px, 60vw, min(100svh, 1024px));
+  height: var(--h);
+  width: calc(var(--h) * 0.3223);
+  top: 0;
+  right: max(0px, 50vw - 855px);
+}
+.ribbon--left {
+  --rw: clamp(122px + var(--rb) * 2.86, min(50vw - 350px, (max(100svh, 660px)/2 - 204px - var(--rb)/2) * 1.845), 593px);
+  width: var(--rw);
+  height: calc(var(--rw) * 1.197);
+  left: calc(min(43px + var(--rb) * 0.58 - var(--rw) * 0.15, var(--rw) * 0.2285 - var(--rb) * 0.5 - 8px) - var(--rw));
+  top: calc(var(--rw) * -0.5986);
+}
+.intro {
+  position: relative;
+  width: min(700px, 100%);
+}
+.intro-name {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  color: var(--color-frame-label);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.intro-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 315px minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  min-height: 400px;
+  padding: 16px;
+}
+.intro-photo {
+  align-self: stretch;
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+}
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.intro-text {
+  display: grid;
+  gap: 12px;
+}
+.intro-text h1 {
+  font-size: var(--font-size-intro);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+.intro-text p {
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+/* figurinhas de linha preta com contorno na cor do preenchimento */
+.sticker {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.sticker svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sticker .halo {
+  fill: var(--c);
+  stroke: var(--c);
+  stroke-width: 11.5;
+}
+.sticker .line {
+  fill: var(--c);
+  stroke: var(--color-sticker-line);
+  stroke-width: 4.2;
+}
+.sticker .o,
+.sticker .ray {
+  fill: none;
+}
+.sticker .halo .ray {
+  stroke-width: 14.5;
+}
+.sticker .line .ray {
+  stroke-width: 7;
+}
+.sticker--pen {
+  --c: var(--shape-lilac);
+  width: 112px;
+  left: calc(50% + min(417px, 50vw - 362px));
+  top: calc(-1 * clamp(84px, 13.5svh, 138px));
+}
+.sticker--bulb {
+  --c: var(--shape-sky);
+  width: 132px;
+  left: calc(50% - min(456px, 50vw - 90px));
+  top: calc(100% + clamp(84px, 12.4svh, 127px));
+}
+/* celular: a foto vem primeiro e sem figurinhas. Largura e altura explícitas: só com aspect-ratio dentro da grade, o Safari pode encolher a foto até sumir */
+@media (max-width: 760px) {
+  .hero {
+    --rb: 34px;
+    --photo: clamp(264px, 100svh - 452px, 340px);
+    place-items: start center;
+    padding: 56px 20px 210px;
+  }
+  .hero :is(.sticker, .hero-logo, .ribbon--left, .ribbon--right) {
+    display: none;
+  }
+  .intro {
+    max-width: 400px;
+  }
+  .intro-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-height: 0;
+  }
+  .intro-photo {
+    align-self: auto;
+    width: 100%;
+    height: var(--photo);
+  }
+  .intro-text h1 {
+    font-size: 36px;
+  }
+  .ribbon--phoneL,
+  .ribbon--phoneR {
+    display: block;
+    top: -56px;
+    left: calc(50% - 50vw + var(--sbw, 0px) / 2);
+    width: calc(100vw - var(--sbw, 0px));
+    height: calc(100% + 266px);
+  }
+  .hero .role {
+    left: calc(100% - 204px);
+    top: calc(var(--photo) - 52px);
+  }
+} /* o cursor descansa sobre o canto de baixo da foto: embaixo do cartão, ficaria atrás da dock */

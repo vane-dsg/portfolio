@@ -1,0 +1,150 @@
+/* Visualizador de imagens */
+.vw {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+.vw[hidden] {
+  display: none;
+}
+.vw-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(10 10 10 / 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+.vw-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: default;
+}
+.vw-stage.is-over {
+  cursor: zoom-in;
+}
+.vw.is-zoomed .vw-stage.is-over {
+  cursor: zoom-out;
+}
+.vw-stage.is-dragging {
+  cursor: grabbing;
+}
+.vw-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  border-radius: 10px;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+}
+.vw-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vw-ui > button {
+  pointer-events: auto;
+}
+/* fechar e setas: a mesma superfície escura da dock, nos dois temas */
+.vw-btn {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xl);
+  background: var(--color-bar);
+  color: #fff;
+  box-shadow: var(--shadow-floating);
+}
+@media (hover: hover) {
+  .vw-btn:hover:not(:disabled) {
+    background: var(--color-bar-hover);
+  }
+}
+.vw-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+.vw-btn svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.vw-close {
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: 16px;
+}
+.vw-nav {
+  top: 50%;
+  translate: 0 -50%;
+  display: none;
+}
+.vw.has-nav .vw-nav {
+  display: grid;
+}
+.vw-prev {
+  left: 16px;
+}
+.vw-next {
+  right: 16px;
+}
+.vw-nav:disabled {
+  opacity: 0.35;
+}
+.vw-count {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  translate: -50% 0;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font: 600 var(--font-size-label)/1.2 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  background: rgb(23 23 23 / 0.82);
+  color: #fafafa;
+}
+.vw-count:empty {
+  display: none;
+}
+.vw-cap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 8px;
+  color: #e8e6ea;
+  text-align: left;
+}
+.vw-cap[hidden] {
+  display: none;
+}
+.vw-cap p {
+  margin: 0;
+  font: 500 var(--font-size-small)/1.5 var(--font-body);
+}
+.vw-cap .vw-cap-t {
+  font: 400 var(--font-size-h4)/var(--line-height-title) var(--font-title);
+  color: #fff;
+}
+/* celular: setas menores, encostadas embaixo para não cobrir a imagem */
+@media (max-width: 640px) {
+  .vw-nav {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    translate: none;
+    width: 40px;
+    height: 40px;
+  }
+  .vw-count {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  }
+}

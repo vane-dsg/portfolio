@@ -1,0 +1,61 @@
+/* Vídeo */
+.clip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+.clip :is(video, iframe, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.clip :is(video, iframe):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+.clip-play {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.clip-play span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--color-bar);
+  color: #fff;
+  box-shadow: var(--shadow-floating);
+}
+.clip-play svg {
+  width: 28px;
+  height: 28px;
+}
+@media (hover: hover) {
+  .clip-play:hover span {
+    background: var(--color-bar-hover);
+  }
+}
+.clip-play:focus-visible span {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+/* vídeo em pé (YouTube Shorts, por exemplo): ao lado do texto, encostado na borda direita do conteúdo; no celular, embaixo */
+.clip-tall {
+  width: 100%;
+  max-width: 380px;
+  justify-self: end;
+}
+@media (max-width: 720px) {
+  .clip-tall {
+    justify-self: start;
+  }
+}

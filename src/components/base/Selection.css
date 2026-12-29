@@ -1,0 +1,88 @@
+/* Contorno de seleção e etiqueta de componente, como no Figma. --sel: cor; --on: de 0 a 1, o quanto a etiqueta e as alças estão preenchidas */
+/* contorno da seleção: fica atrás do conteúdo, para crescer sem mexer nele */
+.sel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-surface);
+  outline: 1px solid var(--sel, var(--color-selection));
+}
+.sel i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -5px;
+  background: color-mix(in srgb, var(--sel, var(--color-selection)) calc(var(--on, 0) * 100%), var(--color-bg));
+  border: 1px solid var(--sel, var(--color-selection));
+}
+.sel-size {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  translate: -50% 0;
+  padding: 0 6px;
+  border-radius: var(--radius-xs);
+  background: var(--color-selection-strong);
+  color: #fff;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.at-tl {
+  left: 0;
+  top: 0;
+}
+.at-tr {
+  left: 100%;
+  top: 0;
+}
+.at-bl {
+  left: 0;
+  top: 100%;
+}
+.at-br {
+  left: 100%;
+  top: 100%;
+}
+.project-tag {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--sel);
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--sel) calc(var(--on) * 100%), var(--color-bg));
+  color: color-mix(in srgb, var(--color-on-component) calc(var(--on) * 100%), var(--color-component-text));
+  font-size: 14px;
+  line-height: 20px;
+}
+.project-tag .ico {
+  width: 14px;
+  height: 14px;
+}
+.frame-name {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sel-ink, var(--color-component-text));
+  font: 500 14px/20px var(--font-body);
+  letter-spacing: -0.01em;
+}
+.frame-name .ico {
+  width: 18px;
+  height: 18px;
+}
+.project-tag--before {
+  --on: 1;
+  --sel: var(--color-selection-strong);
+  --color-on-component: #fff;
+} /* antes e depois: a mesma etiqueta, só muda a cor */

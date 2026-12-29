@@ -1,0 +1,150 @@
+/* DESIGN SYSTEM DO PORTFÓLIO
+   Fonte única dos estilos compartilhados: cores, tipografia, espaços, grade, cantos, sombras e foco.
+   Mudar um valor aqui muda o site inteiro. A explicação de cada token está em docs/DESIGN-SYSTEM.md.
+   O estilo que só um componente usa fica no .css ao lado dele. */
+
+/* ---------- Fontes ---------- */
+@font-face { font-family: "Inter"; src: url(../fontes/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }   /* arquivo próprio, com as formas alternativas de letra */
+@font-face { font-family: "Averia Serif Libre"; src: url(../fontes/averia-serif-libre-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Averia Serif Libre"; src: url(../fontes/averia-serif-libre-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Averia Serif Libre"; src: url(../fontes/averia-serif-libre-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ---------- Cores por tema ---------- */
+/* tema escuro (padrão). A barra fixa é escura nos dois temas; o rodapé usa sempre o tema contrário ao da página */
+:root, .dock, .st-float, :root[data-mode="light"] .talk {
+  color-scheme: dark;
+  --color-bg: #0c0c0c;
+  --color-bg-subtle: #161616;
+  --color-bg-raised: #1e1e1e;
+  --color-surface: #161616;
+  --color-line: #2c2c2c;
+  --color-line-strong: #404040;
+  --color-heading: #f9f9f9;
+  --color-text: #cdc9d0;
+  --color-accent: #f99dc0;
+  --color-component: #b88aff;
+  --color-component-text: #b88aff;
+  --color-on-component: #1f1f1f;
+  --color-frame-label: #7cc4f8;
+  --ribbon-tip-opacity: .12;
+  --ribbon-tip-yellow: #b4531c;
+  --ribbon-tip-pink: #a33a6c;
+}
+/* tema claro: os mesmos papéis. O rosa de textos e linhas escurece para manter o contraste (5:1); o rosa das formas é --shape-rose nos dois temas */
+:root[data-mode="light"], :root:not([data-mode="light"]) .talk {
+  color-scheme: light;
+  --color-bg: #faf7f9;
+  --color-bg-subtle: #f3eef4;
+  --color-bg-raised: #eee8ef;
+  --color-surface: #ffffff;
+  --color-line: #dcd5de;
+  --color-line-strong: #bfb6c2;
+  --color-heading: #1f1f1f;
+  --color-text: #4b464e;
+  --color-accent: #c2306f;
+  --color-component: #9747ff;
+  --color-component-text: #8a38f5;
+  --color-on-component: #fff;
+  --color-frame-label: var(--color-selection-strong);
+  --ribbon-tip-opacity: .3;
+  --ribbon-tip-yellow: #fdebc4;
+  --ribbon-tip-pink: #ffe3ee;
+}
+
+:root {
+  /* ---------- Cores iguais nos dois temas ---------- */
+  --color-selection: #0c8ce9;          /* contorno de seleção e item atual */
+  --color-selection-strong: #0a74c4;   /* o mesmo azul quando há texto branco em cima (4,9:1) */
+  --color-note: #8a38f5;               /* balão numerado das imagens (5,7:1 com branco) */
+  --color-cursor: #e31274;             /* cursor com nome, na home */
+  --color-sticker-line: #1f1f1f;
+  --color-bar: #2c2c2c;                /* barra fixa e botões que ficam por cima de imagens */
+  --color-bar-hover: #414141;
+  --color-bar-line: rgb(255 255 255 / .12);
+  /* formas e fundo das capas. No index.jsx de cada case, cor: "sky" usa --shape-sky */
+  --shape-rose: #f99dc0;
+  --shape-sky: #c0eeff;
+  --shape-yellow: #ffcf3f;
+  --shape-lilac: #c9b0ff;
+  --shape-mint: #caf2df;
+  --shape-teal: #299593;
+
+  /* ---------- Tipografia ---------- */
+  --font-title: "Averia Serif Libre", Georgia, serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --line-height-title: 1.2;
+  --line-height-body: 1.6;
+  --font-size-body: clamp(16px, calc(9.5px + .546875vw), 20px);
+  --font-size-small: clamp(15px, calc(12px + .2083vw), 16px);
+  --font-size-label: 14px;
+  --font-size-h4: clamp(18px, calc(12px + .5208vw), 22px);
+  /* títulos da home */
+  --font-size-intro: 46px;
+  --font-size-group: clamp(30px, 2.6vw, 40px);
+  --font-size-card: clamp(26px, 2.4vw, 32px);
+  /* páginas dos cases */
+  --font-size-case-h1: clamp(33px, 3.6vw, 52px);
+  --font-size-case-h2: clamp(28px, 2.65vw, 38px);
+  --font-size-case-h3: clamp(23px, 1.9vw, 27px);
+  --font-size-case-quote: clamp(21px, 1.7vw, 24px);
+  --font-size-case-number: clamp(44px, 4.6vw, 64px);
+  --font-size-case-body: clamp(17px, 1.25vw, 18px);
+  --font-size-case-note: 16px;
+  --font-size-case-caption: 15px;
+
+  /* ---------- Larguras ---------- */
+  --page-margin: clamp(12px, 5.20833vw, 100px);
+  --content-width: min(1000px, 100vw - var(--sbw, 0px) - 2 * clamp(20px, 6vw, 80px));   /* cards e Sobre mim. --sbw: largura da barra de rolagem, medida pelo App.jsx */
+  --case-width: 1080px;
+  --case-margin: clamp(20px, 5vw, 56px);
+  --reading-width: 680px;              /* coluna de texto dos cases */
+  --reading-width-lede: 720px;
+  --reading-width-title: 640px;
+
+  /* ---------- Espaços verticais dos cases ---------- */
+  --space-chapter: clamp(120px, 12.8vw, 184px);   /* entre seções */
+  --space-part: clamp(88px, 8.9vw, 128px);        /* entre partes de uma seção */
+  --space-visual: clamp(40px, 4.2vw, 60px);       /* entre o texto e a imagem da mesma decisão, e entre as colunas */
+  --space-caption: 20px;                          /* entre a imagem e a legenda ou as notas */
+
+  /* ---------- Grade do fundo ---------- */
+  --grid-columns: 16;
+  --grid-cell: calc(min(1720px, 100vw - var(--sbw, 0px) - 2 * var(--page-margin)) / var(--grid-columns));
+  --color-grid: color-mix(in srgb, var(--color-line) 36%, var(--color-bg));
+
+  /* ---------- Cantos, foco e sombras ---------- */
+  --radius-xs: 3px;    /* etiquetas pequenas e fotos em papel */
+  --radius-s: 4px;     /* etiqueta de componente e telas */
+  --radius-m: 6px;     /* botões e imagens dos cases */
+  --radius-l: 8px;     /* blocos dos diagramas */
+  --radius-xl: 13px;   /* barra fixa, menus e botões do visualizador */
+  --focus-ring: 3px solid var(--color-accent);
+  --shadow-bar: inset 0 0 0 1px var(--color-bar-line), 0 2px 5px rgb(0 0 0 / .25), 0 10px 24px rgb(0 0 0 / .3);
+  --shadow-floating: inset 0 0 0 1px var(--color-bar-line), 0 10px 24px rgb(0 0 0 / .3);
+  --shadow-device: 0 18px 22px rgb(0 0 0 / .28);
+}
+@media (max-width: 1100px) { :root { --grid-columns: 12; } }
+@media (max-width: 760px) { :root { --grid-columns: 6; } }
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+html { background: var(--color-bg); }
+html.case-open { overflow: hidden; }
+body { background: var(--color-bg); color: var(--color-text); font: 500 var(--font-size-body) / var(--line-height-body) var(--font-body); letter-spacing: -.01em; font-feature-settings: "cv03", "cv04", "cv09", "cv11"; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+main { display: block; }
+h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--font-title); letter-spacing: 0; color: var(--color-heading); font-weight: 400; line-height: var(--line-height-title); text-wrap: pretty; }
+h3, h4 { font-size: var(--font-size-h4); }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 4px; border-radius: var(--radius-s); }
+/* texto só para o leitor de tela */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* quadro: as duas linhas verticais que descem a página inteira */
+.frame { width: min(1720px, 100% - 2 * var(--page-margin)); margin-inline: auto; border-inline: 2px solid var(--color-line); }
+/* o HTML pronto fica oculto até a página viva assumir (ver index.html); sem JavaScript, ele é a página */
+.js:not(.pronto) #root { visibility: hidden; }
+html:not(.js) .cv { visibility: visible; }

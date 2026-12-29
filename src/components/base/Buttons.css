@@ -1,0 +1,140 @@
+/* Botões, ícones e cursor com nome */
+.gbtn-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ico {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+/* LinkedIn e Instagram: traço mais fino e um pouco menores, para pesar como o sol e a seta */
+.ico--brand {
+  width: 21px;
+  height: 21px;
+}
+/* Botões */
+.gbtn {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.gbtn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+.gbtn--icon {
+  width: 44px;
+  height: 44px;
+}
+.gbtn--icon {
+  --in: 4px;
+}
+/* hover dos botões soltos: o mesmo fundo suave e o raio de 6px dos botões da dock */
+.st-back {
+  isolation: isolate;
+}
+.st-back::before {
+  content: "";
+  position: absolute;
+  inset: 4px var(--in, 0px);
+  z-index: -1;
+  border-radius: var(--radius-m);
+}
+@media (hover: hover) {
+  .st-back:hover {
+    color: var(--color-heading);
+  }
+  .st-back:hover::before {
+    background: color-mix(in srgb, var(--color-heading) 10%, transparent);
+  }
+}
+/* botão que se preenche de baixo para cima, em três faixas de cor */
+.fill-btn {
+  --lit: 0;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding-inline: 16px;
+  overflow: hidden;
+  border: 1px solid var(--sel);
+  color: color-mix(in srgb, var(--color-on-component) calc(var(--lit) * 100%), var(--color-heading));
+  font-size: 16px;
+  line-height: 1;
+}
+.fill-btn i {
+  position: absolute;
+  inset: -1px;
+  visibility: hidden;
+}
+.fill-btn i:nth-child(1) {
+  background: var(--shape-yellow);
+}
+.fill-btn i:nth-child(2) {
+  background: var(--shape-sky);
+}
+.fill-btn i:nth-child(3) {
+  background: var(--fill, var(--sel));
+}
+.fill-btn > span {
+  position: relative;
+}
+.fill-btn .ico {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+/* botão de copiar: os dois textos dividem a mesma célula, e a largura não muda quando um troca com o outro */
+.copy-text {
+  display: grid;
+  justify-items: center;
+}
+.copy-text > * {
+  grid-area: 1/1;
+}
+.copy-text > [data-off] {
+  visibility: hidden;
+}
+/* cursor com nome, como o de outra pessoa no Figma */
+.role {
+  position: absolute;
+  left: min(100% - 47px, 50% + 50vw - 200px);
+  top: calc(100% + clamp(44px, 9svh, 94px));
+  pointer-events: none;
+}
+.role svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: -2px 0 0 -2px;
+  overflow: visible;
+  fill: var(--color-cursor);
+  stroke: var(--color-cursor);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+/* --color-cursor é o rosa mais vivo e claro que ainda dá 4,5:1 com texto branco */
+.role span {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: var(--color-cursor);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+}

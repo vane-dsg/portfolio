@@ -1,0 +1,354 @@
+/* Projetos: grupos com título centralizado e cartões selecionados. O grupo define a cor da seleção (--sel) */
+.work {
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  overflow: clip;
+}
+.group {
+  --sel: var(--color-component);
+  --w: var(--content-width);
+  display: grid;
+  justify-items: center;
+  padding-block: var(--gv) 0;
+  --gv: clamp(88px, 9vw, 144px);
+}
+.group:first-child {
+  padding-top: clamp(28px, 2.8vw, 40px);
+} /* logo depois da dobra: fora da tela ao abrir, aparece no começo da rolagem */
+.group:last-child {
+  padding-bottom: var(--gv);
+}
+.eyebrow {
+  position: relative;
+  padding: 7px 9px;
+  color: var(--color-heading);
+  font-size: 18px;
+  line-height: 24px;
+}
+.eyebrow .sel {
+  background: var(--color-bg);
+}
+.eyebrow span {
+  position: relative;
+  display: block;
+}
+.eyebrow b {
+  font-weight: inherit;
+}
+.group > h2 {
+  margin-top: 20px;
+  color: var(--color-heading);
+  font-size: var(--font-size-group);
+  text-align: center;
+  text-wrap: balance;
+}
+/* --on vai de 0 a 1 com o mouse em cima: preenche a etiqueta e as alças */
+.project {
+  --on: 0;
+  position: relative;
+}
+.case {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  padding: 24px;
+  cursor: pointer;
+}
+.case-cover {
+  grid-column: 2;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: 456/452;
+  background: var(--tone, var(--color-bg-raised));
+}
+/* a imagem encosta na base da capa e sangra para um dos lados */
+.case-cover img {
+  position: absolute;
+  bottom: 0;
+  height: var(--h, 80%);
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(var(--shadow-device));
+}
+.case-cover--right img {
+  right: 24px;
+}
+.case-cover--left img {
+  left: 32px;
+}
+.case-cover--center img {
+  left: 50%;
+  top: 19%;
+  bottom: auto;
+  height: 93%;
+  translate: -50% 0;
+}
+.case-body {
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 22px;
+}
+.case-meta li {
+  position: relative;
+  margin-left: -20px;
+  padding-left: 20px;
+}
+.case-meta li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+} /* o ponto fica antes de cada item; no começo da linha, ele cai fora da lista e não aparece */
+.case h3 {
+  margin-top: 40px;
+  text-wrap: balance;
+  font-size: var(--font-size-card);
+  line-height: 1.28;
+}
+.case-text {
+  margin-top: 12px;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.case-link {
+  margin-top: auto;
+  padding-top: 32px;
+  color: var(--color-heading);
+  text-decoration: none;
+}
+.case-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.case-link:focus-visible {
+  outline: none;
+}
+.case-link:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+/* selo sobre a capa: fica na faixa livre acima do aparelho */
+.case-seal {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, #fff 62%, var(--tone));
+  color: var(--color-sticker-line);
+  font-size: 14px;
+  line-height: 22px;
+}
+.case-seal .ico {
+  width: 14px;
+  height: 14px;
+}
+/* faixas da seção: entram e saem pela lateral da tela e moram na margem, sem encostar no cartão. Sem margem, não aparecem */
+.ribbon--workL,
+.ribbon--workR {
+  --edge: calc((100vw - var(--sbw, 0px) - var(--w)) / 2);
+  width: var(--rw);
+  height: var(--rh);
+}
+.ribbon--workL {
+  --rw: min(clamp(88px, 6.4vw, 132px), var(--edge) - var(--rb)/2 - 12px);
+  --rh: clamp(544px, 39.8vw, 816px);
+  left: calc(-1 * var(--edge));
+  top: calc(var(--rh) * -0.309);
+}
+.ribbon--workR {
+  --rw: min(clamp(200px, 17vw, 348px), var(--edge) - var(--rb)/2 - 14px);
+  --rh: min(420px + var(--rw) * 1.98, 735px);
+  right: calc(-1 * var(--edge));
+  top: -110px;
+}
+@media (max-width: 1159px) {
+  .ribbon--workL,
+  .ribbon--workR {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .case-body {
+    min-height: 480px;
+  }
+} /* no tablet o texto quebra mais: a altura mínima mantém as capas iguais */
+@media (max-width: 760px) {
+  .project {
+    --on: 1;
+  }
+  .case {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px;
+  }
+  .case-cover,
+  .case-body {
+    grid-area: auto;
+  }
+  .case-cover {
+    min-height: 0;
+    aspect-ratio: 1.6;
+  }
+  .case-cover--center img {
+    width: 92%;
+    height: auto;
+  }
+  .case-body {
+    align-items: stretch;
+  }
+  .case-meta {
+    font-size: 15px;
+  }
+  .case h3 {
+    margin-top: 16px;
+  }
+  .case-link {
+    padding-top: 24px;
+  }
+  .project .sel {
+    --on: 0;
+  }
+  .case-seal {
+    top: 8px;
+    right: 8px;
+    padding-block: 1px;
+  }
+}
+/* os cards de um bloco: duas colunas, com quantas linhas forem precisas. Os da mesma linha têm a mesma altura */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px clamp(28px, 5vw, 72px);
+  width: var(--w);
+  margin-top: 92px;
+}
+/* projetos profissionais: capa em cima e texto embaixo, com o botão preso à base. Até 999 px, um card por linha, com a capa ao lado do texto */
+@media (min-width: 1000px) {
+  .project-grid--lead .case {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px;
+    height: 100%;
+  }
+  .project-grid--lead .case-cover,
+  .project-grid--lead .case-body {
+    grid-area: auto;
+    min-height: 0;
+  }
+  .project-grid--lead h3 {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 999px) {
+  .project-grid--lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 84px;
+  }
+}
+/* projetos autorais: mesma moldura, etiqueta e cores, em escala menor */
+.project--compact .case {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 20px;
+  height: 100%;
+  padding: 16px;
+}
+.project--compact .case-cover,
+.project--compact .case-body {
+  grid-area: auto;
+  min-height: 0;
+}
+.project--compact .case-cover {
+  aspect-ratio: 1.6;
+}
+.project--compact .case-cover--center img {
+  width: 92%;
+  height: auto;
+}
+.project--compact .case-meta {
+  font-size: 15px;
+}
+.project--compact h3 {
+  margin-top: 12px;
+  font-size: clamp(20px, 1.5vw, 22px);
+}
+.project--compact .case-link {
+  padding-top: 20px;
+}
+.case-more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.case-more .ico {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 760px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+    margin-top: 80px;
+  }
+  .project-grid--lead {
+    gap: 76px;
+  }
+  .project--compact .case {
+    grid-template: auto/108px minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px;
+  }
+  .project--compact .case-cover {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .project--compact .case-cover--right img {
+    right: 10px;
+  }
+  .project--compact .case-cover--center img {
+    width: auto;
+    height: 72%;
+  }
+  .project--compact .case-meta {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .project--compact h3 {
+    margin-top: 8px;
+    font-size: 19px;
+    text-wrap: pretty;
+  }
+  .project--compact .case-link {
+    padding-top: 12px;
+  }
+  .case-more {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,5 @@
+/* Só do Meu Ônibus: o detalhe da regra da recarga automática, no tamanho em que o texto da tela continua legível */
+.on-rule {
+  max-width: 400px;
+  margin-top: 24px;
+}

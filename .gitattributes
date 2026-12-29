@@ -1,0 +1,5 @@
+# mesmas quebras de linha no Mac e no Windows
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+*.mp4 binary

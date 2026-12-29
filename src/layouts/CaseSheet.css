@@ -1,0 +1,52 @@
+/* Folha do case, por cima da home */
+.cv {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  visibility: hidden;
+}
+.cv-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.cv-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--color-line-strong);
+  z-index: 60;
+  pointer-events: none;
+}
+.cv h1[tabindex],
+.cv h2[tabindex] {
+  outline: none;
+}
+/* .cv h2: nos cases, todos os títulos têm a mesma cor */
+.cv h2 {
+  color: var(--color-heading);
+}
+.cv strong {
+  font-weight: 700;
+  color: var(--color-text);
+}
+.cv-link {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text);
+}
+.cv-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+p .cv-link,
+li .cv-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+} /* abaixo de um título com ícone: bolinha na coluna do ícone, texto na vertical do título */

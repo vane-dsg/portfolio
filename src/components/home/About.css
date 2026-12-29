@@ -1,0 +1,131 @@
+/* Topo de Sobre mim: pilha de fotos à esquerda e cartão de texto selecionado à direita, sobre a mesma grade fixa */
+.about {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  min-height: max(100svh, 700px);
+  padding-block: clamp(96px, 9vw, 136px) 148px;
+}
+.ab-row1 {
+  --w: var(--content-width);
+  --sel: var(--color-accent);
+  --sel-ink: var(--color-accent);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 50fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 100px);
+  width: var(--w);
+}
+/* fotos: papel branco nos dois temas; as de trás ficam giradas e um pouco escurecidas (--dim) */
+.stack {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  aspect-ratio: 370/411;
+}
+.print {
+  --dim: 0;
+  position: absolute;
+  inset: 0;
+  padding: 2.703% 2.703% 0;
+  border-radius: var(--radius-xs);
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0/0.12),
+    0 6px 18px rgb(0 0 0/0.14);
+  will-change: transform;
+}
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  user-select: none;
+}
+.print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xs);
+  background: rgb(0 0 0 / calc(var(--dim) * 0.16));
+}
+.stack-btn {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.stack-btn:active {
+  cursor: grabbing;
+}
+.stack-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--radius-xs);
+}
+.ab-card {
+  position: relative;
+  width: 100%;
+}
+.ab-text {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 40px;
+}
+.ab-plus {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 11px);
+  color: var(--color-selection);
+  visibility: hidden;
+}
+.ab-plus .ico {
+  width: 18px;
+  height: 18px;
+}
+.ab-lead {
+  color: var(--color-heading);
+  font: 400 clamp(24px, 2.1vw, 28px)/1.32 var(--font-title);
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+.ab-text p:not(.ab-lead) {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ab-card .role {
+  left: calc(100% - 200px);
+  top: calc(100% + 40px);
+}
+@media (max-width: 900px) {
+  .about {
+    padding-block: 88px 200px;
+  }
+  .ab-row1 {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 96px;
+  }
+  .stack {
+    width: min(300px, 82%);
+  }
+  .ab-card {
+    width: min(500px, 100%);
+  }
+}
+@media (max-width: 600px) {
+  .ab-text {
+    padding: 24px;
+  }
+}
+/* colagem: 470 × 456 unidades; cada peça tem centro (x, y), largura e giro, e tudo escala junto */

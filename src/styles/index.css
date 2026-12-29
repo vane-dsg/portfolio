@@ -1,0 +1,22 @@
+/* Ordem dos estilos do site. O design system vem primeiro; cada componente tem o seu arquivo ao lado do código.
+   Estilo que só um case usa fica na pasta dele e é importado na Pagina.jsx, como em src/cases/sala-braille */
+@import "./design-system.css";
+
+@import "../components/base/Buttons.css";
+@import "../components/base/Dock.css";
+@import "../components/base/Selection.css";
+
+@import "../components/home/Hero.css";
+@import "../components/home/Projects.css";
+@import "../components/home/About.css";
+@import "../components/home/Experience.css";
+@import "../components/home/Footer.css";
+
+@import "../layouts/CaseSheet.css";
+@import "../components/case/Figure.css";
+@import "../components/case/ImageViewer.css";
+@import "../components/case/Case.css";
+@import "../components/case/Diagrams.css";
+@import "../components/case/VideoClip.css";
+@import "../components/case/PhoneRow.css";
+@import "../components/case/KeyNumbers.css";

@@ -1,0 +1,13 @@
+# instalado por "npm install"
+node_modules/
+
+# temporário do build
+.cache/
+
+# configurações da máquina
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

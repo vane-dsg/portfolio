@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Molde de todas as páginas. No build, scripts/gerar-paginas.js preenche os marcadores e cria um arquivo por endereço, na raiz do repositório -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanessa Sousa — UX/UI Designer</title>
+<meta name="description" content="">
+<!--cabecalho-->
+<link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%assets/home/icone-aba-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%assets/home/icone-aba-192.png">
+<link rel="apple-touch-icon" href="%BASE_URL%assets/home/icone-iphone.png">
+<link rel="preload" href="./fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fontes/averia-serif-libre-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // tema escolhido antes, e o HTML pronto fica oculto até a página viva entrar no lugar. Se o JavaScript não carregar em 5 s, ele aparece
+  document.documentElement.classList.add("js");
+  try { if (localStorage.getItem("vs-mode") === "light") document.documentElement.dataset.mode = "light"; } catch {}
+  setTimeout(() => document.documentElement.classList.add("pronto"), 5000);
+</script>
+</head>
+<body>
+<div id="root"><!--pagina--></div>
+<script type="module" src="./main.jsx"></script>
+</body>
+</html>

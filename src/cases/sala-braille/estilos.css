@@ -1,0 +1,185 @@
+/* Só da Sala Braille: foto da abertura, passos do acesso e o diagrama de aula presencial e remota */
+.sg .sg-cover .eb-cover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  translate: none;
+  filter: none;
+  object-fit: cover;
+  object-position: 50% 2%;
+} /* foto na capa inteira: as células completas e, na frente, a lista toda do aplicativo */
+.eb-steps {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 721px) {
+  .eb-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+}
+/* aula presencial e remota: cada contorno tracejado é um lugar */
+.eb-modes {
+  display: grid;
+  gap: 72px;
+}
+.eb-mode {
+  display: grid;
+  gap: 24px;
+}
+.sg .eb-mode h3 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.28;
+}
+.eb-scene {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.eb-zone {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 52px 16px 24px;
+  border: 1.5px dashed color-mix(in srgb, var(--color-text) 46%, var(--color-bg));
+  border-radius: 12px;
+}
+.eb-zone > b {
+  position: absolute;
+  left: 14px;
+  top: -12px;
+  padding-inline: 8px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+} /* nome do lugar, no meio da linha tracejada */
+.eb-scene .st-wires {
+  stroke: var(--color-component-text);
+}
+.eb-scene .st-wires .is-app {
+  stroke: color-mix(in srgb, var(--color-text) 46%, var(--color-bg));
+}
+.eb-actor {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 380px;
+  gap: 16px;
+  padding: 16px;
+  font-size: 16px;
+}
+.eb-kit {
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  color: var(--color-text);
+}
+.eb-kit circle {
+  fill: none;
+  stroke-width: 1.5;
+}
+.eb-kit .is-up {
+  fill: currentColor;
+  stroke: none;
+}
+.eb-via {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 9px;
+  border: 1.5px solid color-mix(in srgb, var(--color-text) 46%, var(--color-bg));
+  border-radius: 16px;
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+}
+.eb-via .ico {
+  width: 16px;
+  height: 16px;
+}
+.eb-via.is-on {
+  border-color: var(--color-component-text);
+  color: var(--color-component-text);
+}
+.eb-zone .eb-via {
+  margin-block: 28px 60px;
+}
+.eb-scene > .eb-via {
+  margin-block: 32px;
+}
+.eb-devs {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 20px);
+  width: 100%;
+  max-width: 380px;
+}
+.eb-dev {
+  position: relative;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 16px 6px 12px;
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+}
+.eb-dev.is-on {
+  border-color: var(--color-component-text);
+  color: var(--color-component-text);
+}
+.eb-kit.is-on {
+  color: var(--color-component-text);
+}
+.eb-mode > p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+@media (min-width: 561px) {
+  .eb-mode {
+    max-width: 520px;
+  }
+  .eb-zone {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 901px) {
+  .eb-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 28px clamp(32px, 5vw, 64px);
+  }
+  .eb-mode {
+    max-width: none;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    gap: inherit;
+  }
+  .eb-zone:only-of-type .eb-via {
+    margin-block: 56px auto;
+  }
+} /* as duas primeiras conexões ficam na mesma altura */
+@media (max-width: 560px) {
+  .eb-zone > b {
+    left: 6px;
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+} /* não encostar na linha que entra pelo meio */
